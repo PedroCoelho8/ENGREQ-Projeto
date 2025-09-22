@@ -1,0 +1,42 @@
+<div class="table-container">
+    <p-table [value]="coprodutores" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="caption">
+            <div class="caption">Co-produtores</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome</th>
+                <th>Valor Médio Subscrito (em €)</th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-coprodutor>
+            <tr>
+                <td>{{coprodutor.coprodutor.nome}}</td>
+                <td>{{coprodutor.valorMedioSubscrito}}</td>
+                <td><p-button label="Visualizar Valor por Entrega" (onClick)="openEntregasDialog(coprodutor)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog
+    header="Entregas"
+    [modal]="true"
+    [(visible)]="entregasDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="entregas" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Data de Entrega</th>
+                <th>Valor Total da Entrega (em €)</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-entrega>
+            <tr>
+                <td>{{ entrega.dataEntrega }}</td>
+                <td>{{ getValorTotalEntrega(entrega) }}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

@@ -1,0 +1,114 @@
+<div class="table-container">
+    <p-table [value]="subscricoes" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="caption">
+            <div class="caption">
+                Subscrições
+                <div>
+                    <p-button icon="pi pi-refresh" (onClick)="refreshSubscricoes()" />
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Estado</th>
+                <th>Forma Pagamento</th>
+                <th>Forma Fracionamento</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-subscricao>
+            <tr>
+                <td>{{ +subscricao.estadoSubscricao | estadoSubscricaoName }}</td>
+                <td>{{ +subscricao.formaPagamento | formaPagamentoName}}</td>
+                <td>{{ +subscricao.formaFracionamento | formaFracionamentoName}}</td>
+                <td><p-button label="Visualizar Pagamentos" (onClick)="openPagamentosDialog(subscricao.pagamentos)"></p-button></td>
+                <td><p-button label="Visualizar Entregas" (onClick)="openEntregasDialog(subscricao.entregas)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog
+    header="Pagamentos"
+    [modal]="true"
+    [(visible)]="pagamentosDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="pagamentos" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Data Pagamento</th>
+                <th>Remetente</th>
+                <th>Destinatario</th>
+                <th>Quantia</th>
+                <th>Estado Pagamento</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-pagamento>
+            <tr>
+                <td>{{ pagamento.dataPagamento }}</td>
+                <td>{{ pagamento.remetenteIban }}</td>
+                <td>{{ pagamento.destinatarioIban }}</td>
+                <td>{{ pagamento.quantia }}</td>
+                <td>{{ +pagamento.estadoPagamento | estadoPagamentoName }}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>
+
+<p-dialog
+    header="Entrega"
+    [modal]="true"
+    [(visible)]="entregasDialogVisible"
+    [style]="{ width: '75rem'}">
+    <p-table [value]="entregas" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Data Entrega</th>
+                <th>Preço Total (em €)</th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-entrega>
+            <tr>
+                <td>{{ entrega.dataEntrega }}</td>
+                <td>{{ calculatePrecoTotalPorEntrega(entrega) }}</td>
+                <td><p-button label="Visualizar Produtos e Quantidades" (onClick)="openProdutosQuantidadesDialog(entrega)"></p-button></td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <tr>
+                <td colspan="1" class="footer-row">
+                    <div class="footer-row-container">
+                        <div class="left-footer-section">
+                            <strong>Preço Total: {{ precoTotal }} €</strong>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>
+
+<p-dialog
+    header="Produtos e Quantidades"
+    [modal]="true"
+    [(visible)]="produtosQuantidadesDialogVisible"
+    [style]="{ width: '75rem'}">
+    <p-table [value]="produtosQuantidades" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-produtoQuantidade>
+            <tr>
+                <td>{{ produtoQuantidade.produto.nome }}</td>
+                <td>{{ produtoQuantidade.produto.preco }}</td>
+                <td>{{ produtoQuantidade.quantidade }}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

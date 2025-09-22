@@ -1,0 +1,69 @@
+<div class="table-container">
+    <p-table [value]="ofertas" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="caption">
+            <div class="caption">Ofertas</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Tipo de Oferta</th>
+                <th>Datas de Entrega</th>
+                <th>Produtor</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-oferta>
+            <tr>
+                <td>{{+oferta.tipoOferta | tipoOfertaName}}</td>
+                <td>{{getDatasEntrega(oferta)}}</td>
+                <td>{{oferta.produtor.nome}}</td>
+                <td><p-button label="Ver Detalhes" styleClass="p-button-secondary" (onClick)="openEntregaDialog(oferta)"></p-button></td>
+                <td><p-button label="Subscrever" (onClick)="navigateToSubscricao(oferta)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog
+    header="Entregas"
+    [modal]="true"
+    [(visible)]="entregaDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="entregas" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Data de Entrega</th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-entrega>
+            <tr>
+                <td>{{entrega.dataEntrega}}</td>
+                <td><p-button styleClass="p-button-secondary" label="Ver Produtos" (onClick)="openProdutoDialog(entrega)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>
+
+<p-dialog
+    header="Produtos"
+    [modal]="true"
+    [(visible)]="produtoDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="produtos" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome</th>
+                <th>Preço (em €)</th>
+                <th>Unidade Medida</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-produto>
+            <tr>
+                <td>{{produto.nome}}</td>
+                <td>{{produto.preco}}</td>
+                <td>{{produto.unidadeMedida}}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

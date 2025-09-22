@@ -1,0 +1,46 @@
+<div class="table-container">
+    <p-table [value]="coprodutores" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="caption">
+            <div class="caption">Co-Produtores</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome</th>
+                <th>Valor Médio Subscrito (em €)</th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-coprodutor>
+            <tr>
+                <td>{{coprodutor.coprodutor.nome}}</td>
+                <td>{{coprodutor.valorMedioSubscrito}}</td>
+                <td><p-button label="Visualizar Valor por Periodo" (onClick)="openValorPeriodoDialog(coprodutor)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog
+    header="Valor por Periodo"
+    [modal]="true"
+    [(visible)]="valorPorPeriodoDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="periodos" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Data de Início</th>
+                <th>Data de Fim</th>
+                <th>Valor Total Subscrito (em €)</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-periodo>
+            <tr>
+                <td>{{ periodo.periodo.startDate }}</td>
+                <td>{{ periodo.periodo.endDate }}</td>
+                <td>
+                    {{ periodo.valorSubscrito}}
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

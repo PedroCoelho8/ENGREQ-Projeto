@@ -1,0 +1,253 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.17 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.17">
+  <diagram name="Página-1" id="lPZUspadhsXDQM0VgwOt">
+    <mxGraphModel dx="1897" dy="1765" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-38" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-1" target="T3cyfcqyv_qbR1j4lEU1-21" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-1" value="Formulário de adesão à AMAP" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="538" y="-440" width="152" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-40" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-2" target="T3cyfcqyv_qbR1j4lEU1-5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-41" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-2" target="T3cyfcqyv_qbR1j4lEU1-7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-2" value="Gestão de catálogo" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="800.5" y="-446" width="149" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-3" value="Acrescentar e retirar produtos do catálogo" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="525" y="-229" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-5" value="Alterar preços, descrições e imagens dos produtos" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="671" y="-229.25" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-7" value="Disponibilizar produtos do catálogo para subscrição" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="815" y="-232.75" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-36" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-15" target="T3cyfcqyv_qbR1j4lEU1-17" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-37" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-15" target="T3cyfcqyv_qbR1j4lEU1-16" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-74" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-15" target="T3cyfcqyv_qbR1j4lEU1-73" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-15" value="Datas dos contratos definidas pela AMAP ou produtor" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="525" y="-554" width="152" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-16" value="Visualizar datas de entrega (semanal, quinzenal, mensal, trimestral)" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="505" y="-631.5" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-17" value="Visualizar datas de contrato (semestral)" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="340" y="-562.75" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-44" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-20" target="T3cyfcqyv_qbR1j4lEU1-23" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-20" value="Relatório de subscrições" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1593" y="-403" width="152" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-21" value="Preencher formulário de adesão à AMAP" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="374" y="-377" width="119" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-23" value="Visualizar relatório de subscrições após período de subscrições" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1609" y="-225" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-25" value="cancelamento de uma entrega" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="679" y="-642.75" width="152" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-26" value="Cancelar uma entrega com aviso prévio" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="679" y="-725" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-58" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-28" target="T3cyfcqyv_qbR1j4lEU1-57" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-62" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-28" target="T3cyfcqyv_qbR1j4lEU1-61" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-28" value="Autenticação ou registo" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1046" y="-656" width="159" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-45" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-29" target="T3cyfcqyv_qbR1j4lEU1-25" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-46" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-29" target="T3cyfcqyv_qbR1j4lEU1-15" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-47" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-29" target="T3cyfcqyv_qbR1j4lEU1-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-48" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-29" target="T3cyfcqyv_qbR1j4lEU1-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-29" value="Funcionalidades" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="870" y="-530" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-35" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.575;entryY=0.939;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-25" target="T3cyfcqyv_qbR1j4lEU1-26" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-39" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-2" target="T3cyfcqyv_qbR1j4lEU1-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-59" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-57" target="T3cyfcqyv_qbR1j4lEU1-29" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-60" value="Tem como" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" parent="T3cyfcqyv_qbR1j4lEU1-59" vertex="1" connectable="0">
+          <mxGeometry x="-0.0347" y="-2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-57" value="Produtor" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="876" y="-661" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-61" value="Consumidor" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1062" y="-554" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-72" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-64" target="T3cyfcqyv_qbR1j4lEU1-69" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-89" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-64" target="T3cyfcqyv_qbR1j4lEU1-88" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-90" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-64" target="T3cyfcqyv_qbR1j4lEU1-85" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-91" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-64" target="T3cyfcqyv_qbR1j4lEU1-82" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-64" value="Funcionalidades" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1062" y="-446" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-65" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-61" target="T3cyfcqyv_qbR1j4lEU1-64" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="-518" as="sourcePoint" />
+            <mxPoint x="24" y="-443" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-66" value="Tem como" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" parent="T3cyfcqyv_qbR1j4lEU1-65" vertex="1" connectable="0">
+          <mxGeometry x="-0.0347" y="-2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-67" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-69" target="T3cyfcqyv_qbR1j4lEU1-71" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-68" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-69" target="T3cyfcqyv_qbR1j4lEU1-70" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-80" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-69" target="T3cyfcqyv_qbR1j4lEU1-78" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-69" value="&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Subscrições dos produtos&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1346" y="-338.5" width="152" height="77.5" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-70" value="Alterar subscrições feitas até à data definida pelo produtor" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1362.5" y="-423.5" width="119" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-71" value="Ver subscrições feitas" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1462" y="-229" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-73" value="Definir ou alterar data que os consumidores podem subscrever os produtos" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="340" y="-491" width="120" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-78" value="cancelar uma subscrição com&lt;span style=&quot;color: rgba(0, 0, 0, 0); font-family: monospace; font-size: 0px; text-align: start; text-wrap-mode: nowrap;&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22cancelamento%20de%20uma%20entrega%22%20style%3D%22rounded%3D0%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22-649%22%20y%3D%22-282%22%20width%3D%22152%22%20height%3D%2280%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%223%22%20value%3D%22cancelar%20uma%20entrega%20com%20aviso%20pr%C3%A9vio%22%20style%3D%22rounded%3D0%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22-721%22%20y%3D%22-159%22%20width%3D%22120%22%20height%3D%2260%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%224%22%20style%3D%22edgeStyle%3Dnone%3Bcurved%3D1%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BentryX%3D0.565%3BentryY%3D0.007%3BentryDx%3D0%3BentryDy%3D0%3BentryPerimeter%3D0%3BfontSize%3D12%3BstartSize%3D8%3BendSize%3D8%3B%22%20edge%3D%221%22%20source%3D%222%22%20target%3D%223%22%20parent%3D%221%22%3E%3CmxGeometry%20relative%3D%221%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;&amp;nbsp;aviso prévio&lt;span style=&quot;color: rgba(0, 0, 0, 0); font-family: monospace; font-size: 0px; text-align: start; text-wrap-mode: nowrap;&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22cancelamento%20de%20uma%20entrega%22%20style%3D%22rounded%3D0%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22-649%22%20y%3D%22-282%22%20width%3D%22152%22%20height%3D%2280%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%223%22%20value%3D%22cancelar%20uma%20entrega%20com%20aviso%20pr%C3%A9vio%22%20style%3D%22rounded%3D0%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22-721%22%20y%3D%22-159%22%20width%3D%22120%22%20height%3D%2260%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%224%22%20style%3D%22edgeStyle%3Dnone%3Bcurved%3D1%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BentryX%3D0.565%3BentryY%3D0.007%3BentryDx%3D0%3BentryDy%3D0%3BentryPerimeter%3D0%3BfontSize%3D12%3BstartSize%3D8%3BendSize%3D8%3B%22%20edge%3D%221%22%20source%3D%222%22%20target%3D%223%22%20parent%3D%221%22%3E%3CmxGeometry%20relative%3D%221%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1306" y="-232.75" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-84" value="" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-82" target="T3cyfcqyv_qbR1j4lEU1-83" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-82" value="Relatório de subscrições" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="924" y="-360.5" width="152" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-83" value="Visualizar relatório de subscrições após período de subscrições" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="974.5" y="-236.5" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-87" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-85" target="T3cyfcqyv_qbR1j4lEU1-86" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-85" value="Modos de subscrições" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1140" y="-363.5" width="152" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-86" value="Escolher os modos de subscrição, dentro das escolhas dadas pelo produtor&amp;nbsp;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1140" y="-241.5" width="125" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-93" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.371;entryY=0;entryDx=0;entryDy=0;fontSize=12;startSize=8;endSize=8;entryPerimeter=0;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-88" target="T3cyfcqyv_qbR1j4lEU1-92" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-88" value="Pagemento" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1270" y="-538" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-92" value="Escolher método de pagamento" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1289" y="-630" width="119" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-96" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-94" target="T3cyfcqyv_qbR1j4lEU1-95" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-97" value="tem como" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" parent="T3cyfcqyv_qbR1j4lEU1-96" vertex="1" connectable="0">
+          <mxGeometry x="-0.1464" y="-3" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-94" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Sistema&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1738" y="-634" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-106" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-95" target="T3cyfcqyv_qbR1j4lEU1-98" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-109" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-95" target="T3cyfcqyv_qbR1j4lEU1-108" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-113" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-95" target="T3cyfcqyv_qbR1j4lEU1-20" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-95" value="Funcionalidades" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1745" y="-510" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-101" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-98" target="T3cyfcqyv_qbR1j4lEU1-100" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2209.8634693877552" y="-210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-103" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-98" target="T3cyfcqyv_qbR1j4lEU1-102" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2324.7464202334627" y="-204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-105" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-98" target="T3cyfcqyv_qbR1j4lEU1-104" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2087.0000000000005" y="-211" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-98" value="Pagemento" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1797" y="-406" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-100" value="Garantir que o consumidor só faz um pagamento por contrato&amp;nbsp;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1753" y="-225" width="119" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-102" value="Garantir que cada produtor receba os pagamentos devidos" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1915" y="-225" width="119" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-104" value="Garantir devolução da subscrição, no caso do produtor cancelar uma entrega ou o consumidor cancele uma subscrição paga" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="2047" y="-228.5" width="185" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-108" value="Visualização de produtos e catálogo" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1543" y="-530" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-110" value="Garantir que os consumidores consigam visualizar os produtos por cabazes e individualmente" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="1486" y="-634" width="181" height="62.5" as="geometry" />
+        </mxCell>
+        <mxCell id="T3cyfcqyv_qbR1j4lEU1-111" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;startSize=8;endSize=8;" parent="1" source="T3cyfcqyv_qbR1j4lEU1-108" target="T3cyfcqyv_qbR1j4lEU1-110" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sj8K7tmcdvVxTn7JDbcS-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="T3cyfcqyv_qbR1j4lEU1-86" target="T3cyfcqyv_qbR1j4lEU1-86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

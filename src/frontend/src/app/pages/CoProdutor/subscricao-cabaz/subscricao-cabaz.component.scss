@@ -1,0 +1,43 @@
+.table-container {
+    position: relative;  /* Keep this to position the button */
+    max-width: 80%;      /* Limit the width of the table container (can adjust as needed) */
+    margin: 30px auto 0; /* Center the container horizontally and add space above (30px in this case) */
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column; /* Stack the dropdowns vertically */
+    align-items: center; /* Center items horizontally */
+    justify-content: center; /* Center items vertically */
+    width: 100vw; /* Full viewport width */
+    margin: 30px auto 0;
+    gap: 20px; /* Adds space between dropdowns */
+}
+
+.table-footer-label {
+    text-align: right;
+    font-weight: bold;
+    padding-right: 1rem; /* Optional for spacing */
+    white-space: nowrap; /* Prevents wrapping */
+}
+
+.footer-row {
+    display: flex;
+    text-align: center;
+    white-space: nowrap; /* Prevents wrapping */
+}
+
+.footer-row-container {
+    display: flex;
+    justify-content: space-between; /* Space out items */
+    align-items: center;
+    width: 100%; /* Ensures the container spans the full width */
+}
+
+.left-footer-section {
+    flex-grow: 1; /* Takes up all the remaining space */
+}
+
+::ng-deep p-button {
+    margin-left: 1rem; /* Pushes the button all the way to the right */
+}

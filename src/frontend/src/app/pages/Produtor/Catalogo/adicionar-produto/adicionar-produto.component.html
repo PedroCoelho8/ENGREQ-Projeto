@@ -1,0 +1,39 @@
+<div class="cabaz-container">
+    <p-card header="Criar Cabaz" styleClass="cabaz-card">
+      <form [formGroup]="produtoForm">
+        <div class="p-fluid">
+          <div class="p-field">
+            <label for="nome">Nome</label>
+            <input id="nome" pInputText formControlName="nome" />
+            <small *ngIf="produtoForm.get('nome')?.invalid && produtoForm.get('nome')?.touched" class="p-error">
+              Nome é necessário
+            </small>
+          </div>
+          <div class="p-field">
+            <label for="descricao">Descricao</label>
+            <input id="descricao" type="descricao" pInputText formControlName="descricao" />
+            <small *ngIf="produtoForm.get('descricao')?.invalid && produtoForm.get('descricao')?.touched" class="p-error">
+              Descrição é necessária
+            </small>
+          </div>
+		  <div class="p-field">
+            <label for="preco">Preço</label>
+            <p-inputnumber id="preco" inputId="locale-user" [minFractionDigits]="2" formControlName="preco" />
+            <small *ngIf="produtoForm.get('preco')?.invalid && produtoForm.get('preco')?.touched" class="p-error">
+              Preço é necessário
+            </small>
+          </div>
+		  <div class="p-field">
+            <label for="unidadeMedida">Unidade de medida</label>
+            <input id="unidadeMedida" type="unidadeMedida" pInputText formControlName="unidadeMedida" />
+            <small *ngIf="produtoForm.get('unidadeMedida')?.invalid && produtoForm.get('unidadeMedida')?.touched" class="p-error">
+              Unidade de medida é necessária
+            </small>
+          </div>
+          <div class="button-group">
+            <p-button label="Criar cabaz de produtos" (onClick)="criarProduto()"></p-button>
+          </div>
+        </div>
+      </form>
+    </p-card>
+</div>  

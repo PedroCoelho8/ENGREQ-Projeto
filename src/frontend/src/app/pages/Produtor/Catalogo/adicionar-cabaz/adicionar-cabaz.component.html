@@ -1,0 +1,57 @@
+<div class="cabaz-container">
+    <p-card header="Criar Cabaz" styleClass="cabaz-card">
+      <form [formGroup]="cabazForm">
+        <div class="p-fluid">
+          <div class="p-field">
+            <label for="nome">Nome</label>
+            <input id="nome" pInputText formControlName="nome" />
+            <small *ngIf="cabazForm.get('nome')?.invalid && cabazForm.get('nome')?.touched" class="p-error">
+              Nome é necessário
+            </small>
+          </div>
+          <div class="p-field">
+            <label for="descricao">Descricao</label>
+            <input id="descricao" type="descricao" pInputText formControlName="descricao" />
+            <small *ngIf="cabazForm.get('descricao')?.invalid && cabazForm.get('descricao')?.touched" class="p-error">
+              Descrição é necessária
+            </small>
+          </div>
+		  <div class="p-field">
+            <label for="preco">Preço</label>
+            <p-inputnumber id="preco" inputId="locale-user" [minFractionDigits]="2" formControlName="preco" />
+            <small *ngIf="cabazForm.get('preco')?.invalid && cabazForm.get('preco')?.touched" class="p-error">
+              Preço é necessário
+            </small>
+          </div>
+		  <!-- <div class="p-field">
+            <label for="unidadeMedida">Unidade de medida</label>
+            <input id="unidadeMedida" type="unidadeMedida" pInputText formControlName="unidadeMedida" />
+            <small *ngIf="cabazForm.get('unidadeMedida')?.invalid && cabazForm.get('unidadeMedida')?.touched" class="p-error">
+              Unidade de medida é necessária
+            </small>
+          </div> -->
+		  <div class="p-field">
+			<p-table [value]="produtos" selectionMode="multiple" [(selection)]="selectedProdutos" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Nome</th>
+						<th>Preço (em €)</th>
+						<th>Unidade Medida</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-produto let-rowIndex="rowIndex">
+					<tr [pSelectableRow]="produto" [pSelectableRowIndex]="rowIndex">
+						<td>{{produto.nome}}</td>
+						<td>{{produto.preco}}</td>
+						<td>{{produto.unidadeMedida}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		  </div>
+          <div class="button-group">
+            <p-button label="Criar cabaz de produtos" (onClick)="criarCabaz()"></p-button>
+          </div>
+        </div>
+      </form>
+    </p-card>
+</div>  

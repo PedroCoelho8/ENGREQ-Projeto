@@ -1,0 +1,11 @@
+.table-container {
+    position: relative;  /* Keep this to position the button */
+    max-width: 80%;      /* Limit the width of the table container (can adjust as needed) */
+    margin: 30px auto 0; /* Center the container horizontally and add space above (30px in this case) */
+}
+
+.caption {
+    display: flex;                        /* Flexbox layout */
+    align-items: center;                  /* Align items vertically in the center */
+    justify-content: space-between;       /* Distribute items with space between */
+}

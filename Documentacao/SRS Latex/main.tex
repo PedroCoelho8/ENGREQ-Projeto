@@ -1,0 +1,1104 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}         
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo 
+\usepackage{float}
+
+
+\begin{document}
+
+\title{Engenharia de Requisitos \\ Software Requirements Specification Template}
+
+\author{Grupo 64}
+\date{November 2024}
+
+
+
+
+
+
+
+
+
+
+
+\maketitle
+
+\tableofcontents
+\listoffigures
+
+\mainmatter 
+
+
+\chapter{Introdução}
+\section{Propósito}
+Este documento foi desenvolvido no âmbito da unidade curricular Engenharia de Requisitos (ENGREQ), com o objetivo de apresentar uma solução de software orientada para ajudar AMAPs a gerir as suas tarefas. Essa solução permitirá que tenham os seus processos internos mais organizados, automatizados e registados em formato digital. Este documento detalha ainda os requisitos recolhidos para o desenvolvimento dessa mesma solução. Numa AMAP um produtor, um co-produtor e um gestor da AMAP registam os processos manualmente e, por vezes, sem registo dos acontecimentos. Espera-se, portanto, uma redução na quantidade de trabalho manual em favor da automação de diversos processos.  
+
+  
+
+Este documento destina-se a todas as partes interessadas, incluindo clientes, desenvolvedores, gerentes de projeto, usuários, testadores e outras entidades interessadas. 
+
+\section{Convenções de Documentos}
+Para o desenvolvimento deste documento foram seguidas algumas convenções, tais como: 
+
+\begin{itemize}
+    \item Citação bibliográfica IEEE. 
+    \item Para o desenvolvimento de diagramas de implantação, domínio, componente e caso de uso, foi utilizada a notação UML (Unified Modeling Language). 
+    \item Para o desenvolvimento do diagrama representativo do processo de negócio, foi utilizada a notação Business Process Model and Notation (BPMN). 
+\end{itemize}
+
+\section{Âmbito do Projeto}
+Numa AMAP, os produtores disponibilizam os seus catálogos aos co-produtores através de algumas maneiras, sendo uma delas o Google Forms. Os co-produtores escolhem os produtos a subscrever e no fim pagam individualmente a cada produtor. As datas de entregas são escolhidas pelos gestores da AMAP e confirmadas pelos produtores. Toda a comunicação necessária entre os intervenientes é feita por via chat. Não há registo automático de qualquer tipo de informação, como por exemplo: produtos adicionados pelo produtor, subscrições feitas pelo co-produtor, datas do contrato feito aquando do pagamento da subscrição, datas das entregas.  
+
+
+Esta solução é pouco otimizada e pode levar a erro humano. Este documento pretende abordar estas limitações e responder com uma solução que corresponda às exigências de dos processos de uma AMAP. 
+
+
+O sistema no âmbito da solução será uma aplicação móvel concebida para ajudar produtores e co-produtores a gerirem as suas atividades. 
+
+
+Os objetivos do projeto são informatizar as atividades manuais de uma AMAP e seus intervenientes, melhorar a comunicação e manter registros de atividades, o que aumentará a produtividade dos usuários e facilitará a comunicação. A equipa espera que este projeto traga valor acrescentado aos seus utilizadores, por ser uma melhor alternativa às suas ferramentas atuais. 
+
+\section{Referências}
+\begin{thebibliography}{99}
+
+\bibitem{diario_republica_2018}
+Diário da República, 1.a série — N.o 62 — 28 de março de 2018. 
+Disponível em: \url{https://www.sg.pcm.gov.pt/media/38096/resolucaocm_rgpd.pdf}. 
+Acessado em: 23 de outubro de 2022.
+
+\bibitem{grupo9_2023}
+E. Grupo 9, "Application usage during a visit." 
+Disponível em: \url{https://bitbucket.org/1190329/engreq_grupo9_2023_2024/src/master/investigation_records/recolha_de_informacao_no_campo.md}.
+
+\end{thebibliography}
+
+
+\chapter{Descrição Geral}
+\section{Perspetiva do produto}
+A solução descrita neste relatório não faz parte de um produto existente e pretende avançar para a transformação digital das AMAPs, que atualmente são gerida através de processos manuais e alguns digitais. A figura \ref{fig:Perspetiva do Produto} ilustra diferentes entidades e funcionalidades dentro do sistema da solução. 
+\begin{figure}[h]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Perspetiva do produto.png}
+        \caption{Perspetiva do Produto}
+        \label{fig:Perspetiva do Produto}
+\end{figure}
+\section{Classes de uso e características}
+As classes de utilizador que devem ser satisfeitas são: produtores, co-produtores e gestores da AMAP. Estas classes foram as únicas identificadas que compõem uma AMAP.  
+
+
+Os produtores criam os seus catálogos de produtos, acrescentam produtos ao catálogo, definem preços, quantidades e adicionam imagens, partilham com os co-produtores as suas ofertas para subscrição, visualizam e gerem as subscrições feita, aceitam as datas dos contratos definidos pelos gestores da AMAP (datas de contrato e de entregas). 
+
+
+Os co-produtores subscrevem ofertas até à data definida pelos gestores e gerem essas subscrições. 
+
+
+Os gestores definem as datas: datas de contrato, datas de entrega, datas limite de subscrições. São responsáveis também por gerir os pagamentos e devoluções. 
+\section{Ambiente de operação}
+Dado que o sistema será acessível através da Internet por múltiplos utilizadores, deverá funcionar e estar acessível em qualquer smartphone. 
+
+
+Em termos de localização geográfica, a FAIR opera em Portugal e tem intenções operar em mais países europeus. 
+
+
+Dado que Portugal pertence à UE (União Europeia), o Regulamento Geral de Proteção de Dados (GDPR) será aplicado em todos os termos relevantes, como uso de cookies e criptografia de dados em tráfego e em repouso. 
+
+ \section{Restrições de design e implementação}
+Considerando as necessidades específicas e o contexto operacional da AMAP, destacam-se os seguintes constrangimentos de design e implementação: 
+\begin{itemize}
+    \item Compatibilidade de plataforma: a aplicação web precisa ser compatível com diferentes browsers. Deve Garantir um desempenho eficiente em diferentes hardwares com uso mínimo de bateria. 
+    \item Interface de usuário: A aplicação precisa ser versátil, possuindo uma interface fácil de usar, feita para ser facilmente acessível e operável com destreza manual limitada. 
+\end{itemize} 
+
+\section{Pressupostos e dependências}
+O design presume um alto nível de integração, onde a aplicação, desenvolvida com um frontend nativo em Angular utilizando HTML, TypeScript e CSS, interage efetivamente com um robusto banco de dados PostgreSQL. A API backend é construída em C\# com ASP.NET, estabelecendo uma base sólida para o processamento de requisições de API. Enquanto isso, o sistema de autenticação do Google servirá como provedor de identidade, oferecendo serviços seguros e confiáveis de autenticação e autorização. Sistemas de pagamentos externos serão integrados para facilitar transações eficientes e seguras. 
+
+\chapter{Funcionalidades}
+Uma visão geral dos casos de uso identificados para o sistema pode ser vista no subcapítulo 3.1. Isto foi feito para facilitar a compreensão do número de stakeholders. O sistema a desenvolver apresentará uma interface única para os utilizadores interagirem, na forma de uma aplicação web, representada nos diagramas como casos de uso. Cada recurso apresentado nos subcapítulos abaixo pode levar a um ou mais requisitos do produto. Cada característica foi classificada de acordo com a escala QFD como normal, esperada ou emocionante e com uma baixa, média e alta prioridade.  
+
+
+Muitos casos de uso foram identificados para todo o escopo do projeto, o que dificultaria a legibilidade se fosse projetado em um único diagrama. Portanto, vários diagramas de Casos de Uso (UC) foram criados. 
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/CasosUso_Produtor.png}
+        \caption{Diagrama de casos de uso do produtor}
+        \label{fig:CA-Produtor}
+\end{figure}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/CasosUso_CoProdutor.png}
+        \caption{Diagrama de casos de uso do co-produtor}
+        \label{fig:CA-co-produtor}
+\end{figure}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/CasosUso_GestorAMAP.png}
+        \caption{Diagrama de casos de uso do gestor da AMAP}
+        \label{fig:CA-Gestor da AMAP}
+\end{figure}
+
+
+
+
+\section{UC1: Registar como produtor e fazer login}
+\subsection{Descrição}
+Como produtor, quero-me registar na AMAP ao preencher o formulário de adesão e efetuar o login após o registo
+\subsection{Sequência Estímulo/Resposta}
+\begin{itemize}
+    \item O produtor começa o processo de registo na AMAP 
+    \item O produtor insere a informação necessária.
+    \item O produtor preenche o formulário de adesão à AMAP (insere a informação necessária).
+    \item O Sistema valida e guarda a informação e notifica o produtor do sucesso.
+    \item O produtor efetua o login na aplicação usando as suas credenciais.
+\end{itemize}
+\subsection{Requisitos Funcionais}
+\begin{itemize}
+    \item REQ-1: Preencher informação de registo.
+    \item REQ-2: Preencher formulário de adesão.
+    \item REQ-3: O produtor pode fazer upload de certificados (como o de agricultura biológica), para que os co-produtores tenham acesso a essa informação.
+\end{itemize}
+
+\section{UC2: Registar como Co-produtor e fazer login}
+\subsection{Descrição}
+Como Co-produtor, quero-me registar na AMAP e efetuar o login após o registo
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O co-produtor começa o processo de registo na AMAP.
+    \item O co-produtor insere a informação necessária.
+    \item O Sistema valida e guarda a informação e notifica o co-produtor do sucesso.
+    \item O co-produtor efetua o login na aplicação usando as suas credenciais.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-4: Preencher informação de registo.
+\end{itemize}
+
+\section{UC3: Criar, alterar e remover oferta(s) }
+\subsection{Descrição}
+Como produtor, quero disponibilizar os produtos e cabazes do catálogo numa oferta para subscrição. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O produtor começa o processo de criar oferta.
+    \item O Sistema pede as informações necessárias como escolha de período de contrato, escolha de repetir oferta anterior, produtos a adicionar ou oferta a repetir e se quer guardar rascunho ou publicar.
+    \item O produtor insere a informação necessária.
+    \item O Sistema valida e guarda a informação e notifica o produtor do sucesso.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-5: Os produtores podem confirmar o período de contrato escolhido pelos gestores.
+    \item REQ-6: Os produtores podem escolher repetir oferta anterior ou adicionar produtos do catálogo para oferta.
+    \item REQ-7: Os produtores podem escolher guardar rascunho da oferta ou publicar a oferta.
+    \item REQ-8: O sistema deve agrupar os produtos por tipo (exemplo: hortícolas, frutas, laticínios) e cabazes para facilitar a visualização.
+    \item REQ-9: O produtor pode adicionar ou remover produtos antes do início de cada período ou trimestre.
+    \item REQ-10: O sistema deve notificar os co-produtores quando novos produtos estão disponíveis ou em falta.
+    \item REQ-11: O produtor pode definir limites de quantidade para cada produto.
+\end{itemize}
+
+
+\section{UC4: Adicionar, alterar e remover produtos do catálogo }
+\subsection{Descrição}
+Como produtor, quero inserir produtos e alterar produtos do catálogo como: preços, imagens, descrições e quantidades, assim como removê-los.
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O produtor começa o processo de alterar o catálogo de produtos.
+    \item O Sistema pede as informações necessárias como fotos, descrições, preços ou quantidades disponíveis, produtos a acrescentar e retirar ao catálogo.
+    \item O produtor insere a informação necessária.
+    \item O Sistema valida e guarda a informação e avisa o produtor do sucesso.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-12: Os produtores podem inserir e retirar produtos no sistema.
+    \item REQ-13: Os produtores podem inserir e alterar detalhes dos produtos como: imagens, preços, descrições e quantidades.
+    \item REQ-14: O sistema deve agrupar os produtos por tipo (exemplo: hortícolas, frutas, laticínios) e cabazes para facilitar a visualização.
+\end{itemize}
+
+
+
+\section{UC5: Subscrever oferta}
+\subsection{Descrição}
+Como co-produtor, quero preencher o formulário de subscrição de ofertas.
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O co-produtor inicia o processo de subscrever.
+    \item O Sistema pede as informações para preencher o formulário de subscrição como: escolha do período de subscrição, escolha da subscrição anterior, modo de subscrição (quinzenal, mensal ou trimestral); produtos a subscrever e quantidades.
+    \item O co-produtor insere a informação necessária.
+    \item O sistema pergunta se deve guardar rascunho ou finalizar subscrição.
+    \item O co-produtor insere a informação necessária.
+    \item O sistema pergunta o modo de pagamento (uma parcela ou mensal).
+    \item O co-produtor insere a informação necessária.
+    \item O Sistema valida e guarda a informação e notifica o co-produtor do sucesso.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-15: Os co-produtores podem fazer encomendas quinzenais ou trimestrais.
+    \item REQ-16: O formulário deve sugerir ofertas.
+    \item REQ-17: Os co-produtores podem excluir produtos dos cabazes.
+    \item REQ-18: O formulário deve permitir selecionar múltiplos produtos e cabazes de diferentes produtores e indicar quantidades (em kg ou unidades).
+    \item REQ-19: O co-produtor pode visualizar o portfólio de cada produtor com descrição, foto, e preço dos produtos.
+    \item REQ-20: O formulário pode guardar as encomendas como rascunhos e permitir editá-las posteriormente.
+    \item REQ-21: Os co-produtores recebem relatórios detalhados sobre suas encomendas, com a opção de alterar.
+    \item REQ-22: Os co-produtores podem selecionar a subscrição anterior para subscrever, se for possível escolher os mesmos produtos que na subscrição anterior.
+\end{itemize}
+
+
+\section{UC6: Receber notificações de atualizações de entregas }
+\subsection{Descrição}
+Como co-produtor quero receber uma notificação sempre que existe uma entrega, assim como uma alteração da mesma.
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O sistema inicia o processo de notificar co-produtores.
+    \item O Sistema envia notificações automáticas para os co-produtores sobre a data das entregas e os produtos que foram encomendados.
+    \item O sistema permite que os co-produtores recebam notificações de qualquer alteração nas entregas (adiamento, cancelamento, alteração de produto).
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-23: O sistema deve enviar notificações automáticas para os co-produtores sobre a data das entregas e os produtos que foram encomendados.
+    \item REQ-24: O sistema deve permitir que os co-produtores possam receber notificações de qualquer alteração nas entregas (adiamento, cancelamento, alteração de produto).
+\end{itemize}
+
+
+\section{UC7: Visualizar pagamentos }
+\subsection{Descrição}
+Como produtor, co-produtor ou gestor AMAP quero visualizar pagamentos em que eu seja remetente ou destinatário. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O utilizador inicia a visualização de pagamentos como remetente ou destinatário.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-25: O sistema pode consolidar os pagamentos dos co-produtores em um único pagamento para a AMAP, dividindo automaticamente entre os produtores, evitando múltiplos pagamentos individuais.
+    \item REQ-26: O sistema deve oferecer várias opções de pagamento, incluindo pagamentos por subscrição ou por entrega.
+    \item REQ-27: O sistema pode emitir faturas para os co-produtores.
+    \item REQ-28: O sistema deve manter um histórico de pagamentos e faturas para consulta posterior.
+\end{itemize}
+
+
+\section{UC8: Cancelar ou alterar entrega }
+\subsection{Descrição}
+Como produtor, quero cancelar, remover ou alterar um produto de uma entrega com aviso prévio.
+Como co-produtor, quero cancelar ou remover um produto de uma entrega com aviso prévio.
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O produtor cancela, remove ou altera um produto de uma entrega.
+    \item O sistema avisa todos os co-produtores envolvidos.
+    \item O co-produtor cancela ou remove um produto de uma entrega.
+    \item O sistema avisa o produtor envolvido.
+    \item O sistema gera uma lógica para reembolsos ou ajustes nas próximas entregas.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-29: O produtor pode cancelar uma entrega com aviso prévio, e o sistema deve comunicar isso aos co-produtores.
+    \item REQ-30: O sistema deve reembolsar os co-produtores.
+    \item REQ-31: O produtor deve ajustar futuras entregas, caso o co-produtor não tenha sido reembolsado.
+\end{itemize}
+
+\section{UC9: Cancelar Subscrição }
+\subsection{Descrição}
+Como co-produtor, quero cancelar uma subscrição. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O co-produtor cancela uma subscrição.
+    \item O co-produtor justifica esse cancelamento através de um formulário.
+    \item O sistema cancela a subscrição.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-32: O sistema deve permitir que os co-produtores cancelem a sua subscrição, com a opção de justificar a desistência através de um formulário.
+\end{itemize}
+
+
+\section{UC10: Gerar relatório de produção }
+\subsection{Descrição}
+Como produtor, quero ter um relatório para cada época com informações detalhadas sobre a quantidade e tipos de produtos solicitados pelos co-produtores, agrupados por data de entrega e por co-produtor 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item Os co-produtores subscrevem ofertas.
+    \item O sistema gera, um relatório com as informações que o produtor precisa sobre as subscrições finalizadas às suas ofertas.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-33: O sistema deve gerar um relatório com informações detalhadas sobre a quantidade e tipos de produtos solicitados pelos co-produtores, agrupados por data de entrega e por co-produtor.
+\end{itemize}
+
+
+\section{UC11: Definir período de oferta, subscrição e entrega}
+\subsection{Descrição}
+Como gestor quero definir as datas de inicio e fim dos períodos de oferta, subscrição e entrega. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O gestor define as datas de um periodo de entrega (exemplo: semestre ou trimestre).
+    \item O gestor define as datas de um período de oferta.
+    \item O gestor define as datas de um período de subscrição.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-34: O gestor deve definir as datas de oferta, subscrição e entrega.
+\end{itemize}
+
+\section{UC12: Alterar ou remover subscrições até à data limite}
+\subsection{Descrição}
+Como co-produtor quero alterar ou remover as minhas subscrições durante o período de subscrição. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O co-produtor altera informações de uma subscrição.
+    \item O co-produtor remove uma subscrição.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-35: O co-produtor altera ou remove subscrição durante o período de subscrição.
+\end{itemize}
+
+\section{UC14: Visualizar subscrições}
+\subsection{Descrição}
+Como co-produtor quero visualizar as minhas subscrições. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O co-produtor visualiza listagem das suas subscrições.
+    \item O co-produtor seleciona uma subscrição.
+    \item O co-produtor visualiza informação detalhada sobre a subscrição.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-36: O co-produtor visualiza listagem de subscrições.
+    \item REQ-37: O co-produtor visualiza informação detalhada sobre subscrição.
+\end{itemize}
+
+\section{UC15: Visualizar subscrições às suas ofertas}
+\subsection{Descrição}
+Como produtor quero visualizar as subscrições feitas às minhas ofertas. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O produtor visualiza listagem das subscrições sobre as suas ofertas.
+    \item O produtor seleciona uma subscrição.
+    \item O produtor visualiza informação detalhada sobre a subscrição.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-38: O produtor visualiza listagem de subscrições.
+    \item REQ-39: O produtor visualiza informação detalhada sobre subscrição.
+\end{itemize}
+
+\section{UC16: Visualizar entregas}
+\subsection{Descrição}
+Como produtor e co-produtor quero visualizar as entregas afetas a mim. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O produtor ou co-produtor visualiza listagem das entregas afetas a ele.
+    \item O produtor ou co-produtor seleciona uma entrega.
+    \item O produtor ou co-produtor visualiza informação detalhada sobre a entrega.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-40: O produtor ou co-produtor visualiza listagem de entregas.
+    \item REQ-41: O produtor ou co-produtor visualiza informação detalhada sobre entrega.
+\end{itemize}
+
+\section{UC17: Visualizar entregas da AMAP}
+\subsection{Descrição}
+Como gestor da AMAP quero visualizar um registo das entregas todas da AMAP. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O gestor da AMAP visualiza listagem das entregas realizadas através da AMAP.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-42: O gestor da AMAP visualiza listagem de entregas realizadas através da AMAP.
+\end{itemize}
+
+\section{UC18: Visualizar subscrições da AMAP}
+\subsection{Descrição}
+Como gestor da AMAP quero visualizar um registo das subscrições todas da AMAP. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O gestor da AMAP visualiza listagem das subscrições realizadas através da AMAP.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-43: O gestor da AMAP visualiza listagem de subscrições realizadas através da AMAP.
+\end{itemize}
+
+\section{UC19: Visualizar ofertas da AMAP}
+\subsection{Descrição}
+Como gestor da AMAP quero visualizar um registo das ofertas todas da AMAP. 
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O gestor da AMAP visualiza listagem das ofertas realizadas através da AMAP.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-44: O gestor da AMAP visualiza listagem de ofertas realizadas através da AMAP.
+\end{itemize}
+
+\section{UC20: Receber notificações de atualizações de entregas }
+\subsection{Descrição}
+Como produtor quero receber uma notificação sempre que existe uma entrega, assim como uma alteração da mesma.
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O sistema inicia o processo de notificar produtores.
+    \item O Sistema envia notificações automáticas para os produtores sobre a data das entregas e os produtos que foram encomendados.
+    \item O sistema permite que os produtores recebam notificações de qualquer alteração nas entregas (adiamento, cancelamento, alteração de produto).
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-45: O sistema deve enviar notificações automáticas para os produtores sobre a data das entregas e os produtos que foram encomendados.
+    \item REQ-46: O sistema deve permitir que os produtores possam receber notificações de qualquer alteração nas entregas (adiamento, cancelamento, alteração de produto).
+\end{itemize}
+
+\section{UC21: Receber notificações de atualizações de subscrições }
+\subsection{Descrição}
+Como produtor quero receber uma notificação sempre que uma subscrição é cancelada.
+\subsection{Sequência Estimulo/Resposta}
+\begin{itemize}
+    \item O sistema inicia o processo de notificar produtores.
+    \item O Sistema envia notificações automáticas para os produtores sobre o cancelamento de subscrições.
+\end{itemize}
+\subsection{Requisitos funcionais}
+\begin{itemize}
+    \item REQ-47: O sistema deve enviar notificações automáticas para os produtores sobre o cancelamento de uma subscrição.
+\end{itemize}
+
+\chapter{Requisitos de dados}
+\section{Modelo de dados lógico}
+Esta secção inclui um modelo de dados para as operações de negócio, como, por exemplo, registo co-produtor, adicionar produto a catálogo, visualizar relatório de entrega, visualizar relatório de produção, visualizar relatório de pagamentos. 
+
+
+A partir do diagrama lógico apresentado, é possível identificar vários componentes. O sistema é composto por três componentes. Primeiro, a base de dados, que irá armazenar todos os dados relacionados com os diversos processos. Segundo o backend, que é responsável por fornecer APIs REST para guardar, atualizar e aceder aos dados desses mesmos processos.O backend também comunica com um servidor IDP (Identity Provider) para autenticação e com um servidor SMTP para possibilitar o envio de notificações por email. Por fim, a aplicação oferece várias interfaces de utilizador que permitem aos diversos atores utilizar o sistema. 
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/VistaLogica.png}
+        \caption{Modelo de dados lógico}
+        \label{fig:Modelo de dados lógico}
+\end{figure}
+
+\section{Dicionário de dados}
+\subsection{Registar Co-Produtor}
+Quando um produtor inicia o seu registo, o formulário solicitado deve requisitar o preenchimento da informação que consta na tabela 47. 
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Nome do campo}      & \textbf{Tipo de dado} & \textbf{Exemplo}             \\ \hline
+Nome                        & Texto                 & Joana Gonçalves              \\ \hline
+Email                       & Texto                 & co-produtorisep@isep.ipp.pt   \\ \hline
+IBAN                         & Texto                 & PT50 0000...                 \\ \hline
+NIF                          & Numérico              & 284948177                    \\ \hline
+Número de telefone           & Numérico              & 935789827                    \\ \hline
+\end{tabular}
+\caption{Tabela de campos e exemplos}
+\end{table}
+
+\subsection{Adicionar Produto a catálogo}
+Quando um produtor inicia a adição de um produto ao catálogo, o formulário solicitado deve requisitar o preenchimento da informação que consta na tabela 48. 
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Nome do campo}        & \textbf{Tipo de dado} & \textbf{Exemplo}                        \\ \hline
+Título                        & Texto                 & Alface                                  \\ \hline
+Descrição                     & Texto                 & Alfarce verde, colhida em...            \\ \hline
+Preço                         & Numérico              & 5,00                                    \\ \hline
+Quantidade de produção        & Numérico              & 20                                      \\ \hline
+Imagem                        & Imagem                & \textit{Imagem de uma alface}          \\ \hline
+\end{tabular}
+\caption{Tabela de campos e exemplos para produto}
+\end{table}
+
+\subsection{Relatório de Entrega}
+Quando um co-produtor ou produtor inicia a visualização do relatório de entrega, esse relatório deve conter informação que consta na tabela 49. 
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Nome do campo}        & \textbf{Tipo de dado} & \textbf{Exemplo}                        \\ \hline
+Data de entrega               & Data                  & 01/12/2000                              \\ \hline
+Local de entrega              & Texto                 & Rua de cima, 194 4505-994 Porto         \\ \hline
+Estado de entrega             & Texto                 & Pendente                                \\ \hline
+Produtos                      & Produto               & Alface, 1kg,...                         \\ \hline
+Produtor                      & Texto                 & João Duarte                             \\ \hline
+\end{tabular}
+\caption{Tabela de campos e exemplos para entrega}
+\end{table}
+
+\subsection{Relatório de Produção}
+Quando um produtor inicia a visualização de um relatório de produção, esse relatório deve conter a informação que consta na tabela 50. 
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Nome do campo}        & \textbf{Tipo de dado} & \textbf{Exemplo}                        \\ \hline
+Data de entrega               & Data                  & 01/12/2000                              \\ \hline
+Local de entrega              & Texto                 & Rua de cima, 194 4505-994 Porto         \\ \hline
+Estado de entrega             & Texto                 & Pendente                                \\ \hline
+Produtos                      & Produto               & Alface, 1kg,...                         \\ \hline
+Produtor                      & Texto                 & João Duarte                             \\ \hline
+\end{tabular}
+\caption{Tabela de campos e exemplos para entrega}
+\label{tab:entrega}  % Define o label para a tabela
+\end{table}
+
+\subsection{Relatório de pagamentos}
+Quando um gestor da AMAP inicia a visualização de um relatório de pagamentos, esse relatório deve conter a informação que consta na tabela 51. 
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Nome do campo}        & \textbf{Tipo de dado} & \textbf{Exemplo}                        \\ \hline
+Estado do Pagamento           & Texto                 & Pendente                                \\ \hline
+Quantia                       & Numérico              & 22,30                                   \\ \hline
+ID Remetente                  & Texto                 & 987654321                               \\ \hline
+ID Destinatário               & Texto                 & 123456789                               \\ \hline
+IBAN Destinatário             & Texto                 & PT50 0000...                            \\ \hline
+\end{tabular}
+\caption{Tabela de campos e exemplos para pagamento}
+\end{table}
+
+\chapter{Modelo de Domínio}
+Nesta secção será analisado o modelo de domínio do sistema. 
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/ModeloDeDomínio.png}
+        \caption{Modelo de Dominio do Sistema }
+        \label{fig:Modelo de Dominio do Sistema }
+\end{figure}
+Como ilustrado no modelo de domínio, a aplicação web para gestão de processos de uma AMAP captura vários conceitos do mundo real e suas relações, organizados de acordo com seus objetivos funcionais. 
+
+ 
+O modelo de domínio é composto por sete agregados principais: Produtor, Produto, Co-produtor, Oferta, Subscrição, Pagamento e Gestor AMAP. Cada agregado é estruturado em torno de uma entidade raiz que encapsula os dados e comportamentos associados a um aspecto específico de um processo da AMAP. Os relacionamentos entre esses agregados permitem que a aplicação gerencie as interações entre os vários atores (produtores, co-produtores e gestores da AMAP), assegurando um fluxo claro e bem definido de informações e transações. 
+
+ 
+Este modelo fornece, portanto, a base lógica para o funcionamento da aplicação, detalhando como as diversas entidades se interconectam para suportar os principais processos de uma AMAP, incluindo a gestão de ofertas, subscrições, entregas e pagamentos. 
+
+ 
+No modelo de dominio os Value Objects estão representados como atributos das entidades para efeitos de legibilidade. De seguida serão analisados cada agregado do modelo de domínio. 
+
+\section{Agregado Produtor}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/AgregadoProdutor.png}
+        \caption{Agregado Produtor }
+        \label{fig:AgregadoProdutor}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Entidade}: Produtor
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item Nome, Email, IBAN, NumeroTelefone (Value Objects)
+    \end{itemize}
+    \item \textbf{Relacionamentos}: 
+    \begin{itemize}
+        \item Um Produtor pode conter múltiplos Produtos.
+        \item Um Produtor cria uma Oferta.
+    \end{itemize}
+\end{itemize}
+
+\section{Agregado Produto}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/AgregadoProduto.png}
+        \caption{Agregado Produto}
+        \label{fig:AgregadoProduto}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Entidade}: Produto
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item Preço, QuantidadeProducao (Value Objects)
+        \item Titulo, Descrição, Imagem
+    \end{itemize}
+    \item \textbf{Relacionamentos}: 
+    \begin{itemize}
+        \item Cada Produto pertence a um Produtor, mas um Produtor pode ter múltiplos Produtos.
+        \item O Produto também é incluído em uma Oferta.
+    \end{itemize}
+\end{itemize}
+
+\section{Agregado Co-Produtor}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/AgregadoCo-Produtor.png}
+        \caption{Agregado Produtor }
+        \label{fig:AgregadoProdutor}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Entidade}: Co-Produtor
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item Nome, Email, NIF, IBAN, NumeroTelefone (Value Objects)
+    \end{itemize}
+    \item \textbf{Relacionamentos}: 
+    \begin{itemize}
+        \item O Co-produtor subscreve a uma Oferta e realiza e recebe pagamentos (relação com Pagamento e Subscrição).
+    \end{itemize}
+\end{itemize}
+
+
+\section{Agregado Oferta}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/AgregadoOferta.png}
+        \caption{Agregado Produtor }
+        \label{fig:AgregadoProdutor}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Entidade}: Oferta
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item IdProdutor (Foreign Key)
+        \item EstadoOferta, Categoria (Enumeration)
+        \item Periodo (Value Object)
+    \end{itemize}
+    \item \textbf{Relacionamentos}: 
+    \begin{itemize}
+        \item Uma Oferta é criada por um Produtor e contém múltiplos Produto(s).
+        \item Pode ser subscrita por Co-produtores, originando uma Subscrição.
+    \end{itemize}
+\end{itemize}
+
+
+\section{Agregado Subscrição}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/AgregadoSubscricao.png}
+        \caption{Agregado Produtor }
+        \label{fig:AgregadoProdutor}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Entidade}: Subscrição
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item IdProdutor, IdCoProdutor (Foreign Key)
+        \item EstadoSubscricao, FrequenciaEntrega, TipoPagamento (Enumeration)
+        \item Periodo (Value Object)
+    \end{itemize}
+    \item \textbf{Entidade}: Entrega
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item IdSubscricao (Foreign Key)
+        \item EstadoEntrega (Enumeration)
+        \item DataEntrega, LocalEntrega (Value Object)
+    \end{itemize}
+    \item \textbf{Relacionamentos}: 
+    \begin{itemize}
+        \item A Subscrição é uma consequência da subscrição de um Co-produtor a uma Oferta.
+        \item Uma subscrição origina uma ou mais Entregas dos produtos subscritos.
+        \item Uma subscrição origina um ou mais pagamentos.
+    \end{itemize}
+\end{itemize}
+
+\section{Agregado Pagamento}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/AgregadoPagamento.png}
+        \caption{Agregado Produtor }
+        \label{fig:AgregadoProdutor}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Entidade}: Pagamento
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item Remetente, Destinatário (Foreign Key)
+        \item EstadoPagamento (Enumeration)
+        \item Quantia (Value Object)
+    \end{itemize}
+    \item \textbf{Relacionamentos}: 
+    \begin{itemize}
+        \item O pagamento é realizado e recebido entre Co-produtor, Gestor AMAP e Produtor.
+    \end{itemize}
+\end{itemize}
+
+\section{Agregado Gestor AMAP}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/AgregadoGestorAMAP.png}
+        \caption{Agregado Produtor }
+        \label{fig:AgregadoProdutor}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Entidade}: Gestor AMAP
+    \item \textbf{Atributos}:  
+    \begin{itemize}
+        \item Id (Primary Key)
+        \item IBAN (Value Object)
+    \end{itemize}
+    \item \textbf{Relacionamentos}: 
+    \begin{itemize}
+        \item Envolve-se em transações de pagamento como intermediário, realizando e recebendo pagamentos.
+    \end{itemize}
+\end{itemize}
+
+
+\chapter{ Requisitos da interface externa }
+Neste capítulo, serão apresentadas e analisadas todas as interfaces que sustentam o sistema da AMAP.
+
+\section{ Interfaces de utilizador}
+Esta secção foca-se nas interfaces que serão utilizadas pelos utilizadores do sistema. Mais especificamente, abordaremos a app web do funcionamento AMAP.
+
+\subsection{Aplicação Web do Portal}
+O portal web da AMAP será utilizado pelos gestores, produtores e co-produtores da AMAP, com o intuito de apoiar a gestão das operações e promover a comunicação entre os diferentes utilizadores do sistema. 
+
+Visto que a interface do portal será utilizada por diferentes tipos de utilizadores, o foco estará em garantir uma experiência simples e eficiente, permitindo que gestores, produtores e co-produtores acedam rapidamente às funcionalidades necessárias e cumpram as suas tarefas de forma eficaz. A navegação no portal deverá ser intuitiva, facilitando a localização de informações essenciais, como subscrições, encomendas, relatórios e emails. 
+
+Uma funcionalidade fundamental do portal será a gestão dos emails de alerta. O sistema recorrerá à comunicação assíncrona para enviar emails aos utilizadores sempre que ocorram actualizações de estado, como alterações nas encomendas, novas ofertas ou alterações nas entregas. Estes emails deverão ser claros, concisos e destacados, de forma a garantir que os utilizadores tomem conhecimento atempado das informações importantes. 
+
+Além disso, a interface do portal será totalmente responsiva, permitindo que os utilizadores acedam ao sistema de forma confortável e eficaz através de dispositivos móveis, garantindo uma experiência consistente e otimizada em qualquer plataforma.
+
+\subsection{Design de interfaces de utilizador}
+
+O design da interface de utilizador da aplicação AMAP foi pensado tendo em conta o perfil dos utilizadores e suas necessidades. Como grande parte dos processos na AMAP eram previamente realizados de forma manual, não é esperado que os utilizadores tenham ampla experiência com ferramentas digitais. Assim, o foco do design está em garantir simplicidade e clareza, minimizando o tempo necessário para encontrar funcionalidades e executar tarefas. Este foco também visa reduzir erros humanos ao inserir dados, promovendo uma experiência de uso mais eficiente e intuitiva
+
+As principais páginas da aplicação são:
+\begin{itemize}
+    \item Página de Login: Uma página simples e intuitiva que permite ao utilizador autenticar-se e acessar o sistema. O layout é direto, com campos de entrada destacados e um botão claro para iniciar sessão. Caso o utilizador ainda não esteja registado na aplicação, a página exibe uma mensagem com um link de redirecionamento para a página de registo, facilitando o processo de criação de conta.
+    \item Página Inicial: A primeira página visualizada após o login, onde o utilizador pode acessar informações principais e atalhos para as funcionalidades essenciais. Essa página centraliza informações de acordo com o perfil do utilizador, seja ele gestor, produtor ou co-produtor.
+    \item Página de Detalhe: Páginas que exibem informações detalhadas sobre um item específico, como perfis de utilizadores, detalhes de produtos ou relatórios de subscrições. Essas páginas mantêm uma estrutura consistente para que o utilizador se familiarize facilmente com os detalhes exibidos.
+    \item Página de Listagem: Páginas de visualização de listas, como listagens de produtos disponíveis para subscrição ou contratos em andamento. A estrutura é uniforme, facilitando a navegação e a leitura rápida de informações. 
+    \item Página de Registo: Página destinada ao registo de novos utilizadores ou produtos, permitindo o preenchimento e submissão de formulários com os campos necessários. Essas páginas têm estrutura semelhante entre si, com validação de dados para minimizar erros.
+    \item Página de Relatório: Apresenta dados como informações sobre subscrições e entregas agendadas. Esta página, especialmente relevante para gestores e co-produtores, inclui gráficos e métricas que facilitam a análise das operações.
+\end{itemize}
+
+\subsubsection{Elementos de Navegação e Layout}
+Como elementos de navegação e layout foram identificados os seguintes:
+\begin{itemize}
+    \item Barra Lateral (Sidebar): A interface possui uma barra lateral fixa, acessível em todas as páginas, que fornece acesso rápido às funcionalidades principais, como subscrições, relatórios e perfil do utilizador. 
+    \item Barra Superior: No topo da página, uma barra exibe o nome do sistema (em dispositivos desktop), um ícone de notificações e a imagem de perfil do utilizador. O ícone de notificações permite que o utilizador veja rapidamente mensagens e atualizações, enquanto a imagem de perfil fornece acesso ao perfil e à funcionalidade de logout.
+    \item Ícone de Ajuda: Em cada página, estará sempre disponível um ícone de ajuda que explica o funcionamento da AMAP, o uso do site e fornece uma descrição detalhada da função de cada página. 
+\end{itemize}
+
+Para garantir consistência e usabilidade, as páginas de listagem e detalhe, por exemplo, seguem um layout similar. Isso facilita o entendimento e a navegação no sistema, permitindo que o utilizador aprenda rapidamente como operar o aplicativo.
+
+\subsubsection{Mapa do site}
+
+O Mapa do Site da aplicação AMAP estará disponível no rodapé da página inicial e na barra lateral, proporcionando uma visão geral das secções principais da plataforma e facilitando a navegação. O mapa do site incluirá links para:
+\begin{itemize}
+    \item Página inicial
+    \item Subscrições ativas e histórico
+    \item Produtos e catálogo
+    \item Relatórios financeiros e métricas 
+    \item Configurações de perfil 
+    \item Secções de ajuda e suporte 
+\end{itemize}
+
+Esta organização do mapa do site facilita a localização das secções desejadas e promove uma experiência de uso mais intuitiva e prática.
+
+\section{Interfaces de comunicação}
+A comunicação entre os serviços do sistema da AMAP será baseada principalmente em HTTPS para chamadas de API. Além disso, para garantir que todos os utilizadores recebam atualizações e notificações de maneira eficaz, o sistema utilizará SMTP (e-mail) para notificar sobre eventos críticos, como alterações de entrega e novas ofertas.  
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/VistaFisica.png}
+        \caption{Interfaces de comunicação }
+        \label{fig:Interfaces de comunicação}
+\end{figure}
+\chapter{Atributos de Qualidade}
+Nesta secção serão definidos mais requisitos não funcionais. Neste caso, os requisitos de qualidade são específicos, quantitativos e terão de ser verificáveis. Estes atributos não se referem a funcionalidades, mas sim ao comportamento geral do sistema.
+\section{Usabilidade}
+A usabilidade determina a facilidade e experiência de um utilizador ao usufruir do sistema. Assim sendo, quando se define requisitos de usabilidade é importante realçar vamos aspetos que podem melhorar a interação, satisfação e facilidade de uso.  
+
+\subsection{REQ-QA-1 – Facilidade de Aprendizagem}
+A aplicação deve ser intuitiva e fácil de aprender, de forma a possibilitar que novos utilizadores se adaptem. Isto é um ponto importante relativamente ao nosso projeto tendo em conta que será necessário haver uma transição de produtores e coprodutores da AMAP. 
+\subsection{REQ-QA-2 – Compatibilidade}
+A aplicação web deve ser acessível em qualquer dispositivo, desde que o mesmo tenha ligação a Internet. Deve funcionar em diferentes navegadores e oferecer uma experiencia ao usuário consistente entre dispositivos. 
+\subsection{REQ-QA-3 – Consistência }
+A aplicação deve manter uma interface e design da aplicação coerente em todo o sistema, de forma a assegurar que a aplicação seja simples de navegar, reduzindo confusões por parte do utilizador. 
+\subsection{REQ-QA-4 – Acessibilidade }
+A aplicacação web deve ser adaptada para ser utilizada por utilizadores com diferentes tipos de limitações ou defeciências. Devemos adoptar tecnologias de navegação pelo teclado, de forma a que pelo menos 90\% dos elementos da interface sejam acessivéis por teclado. 
+
+\section{Desempenho}
+O desempenho de uma aplicação é medido por vários aspetos relacionados com a eficácia e a capacidade de resposta da mesma. Ao definir os requisitos de desempenho é essencial considerar os fatores que afetam não só velocidade, mas também utilização de recursos e escalabilidade do sistema. 
+\subsection{REQ-QA-5 – Tempo de Resposta}
+A aplicação deverá responder aos pedidos num tempo reduzido. Ao carregar uma página web é requerido que a ação não demore mais do que 3 segundos.  
+\subsection{REQ-QA-6 – Escalabilidade }
+A aplicação deve conseguir suportar variações de número de pedidos sem perder desempenho. Isto significa a aplicacação aceitar um aumento do número de pedidos sem haver uma alteração significativa de tempo de resposta. Podemos executar stress testes de forma a visualizar o desempenho da aplicação nessas situações.  
+\subsection{REQ-QA-7 – Disponibilidade }
+A aplicação web deve estar disponível para os utilizadores em uma alta porcentagem de tempo. Deve se garantir que a mesma está disponível em 99\% do tempo, sendo o 1\% referente a possíveis serviços de manutenção. A aplicacação deve também garantir processos de recuperar de falhas e continuar a funcionar sem interrupções significativas. 
+\subsection{REQ-QA-8 – Capacidade de Processamento }
+A aplicacação deve ser capaz de suportar um número elevado de pedidos por segundo sem que exista uma queda de tempo de resposta. Deve-se garantir que a aplicação consegue suportar um mínimo de 100 pedidos por segundo sem ser notável qualquer tipo de perda de desempenho. 
+
+\section{Segurança}
+Segurança é um atributo de qualidade crucial para qualquer sistema ou aplicação. É necessário estabelecer um proteção contra utilizadores não autorizados.  
+\subsection{REQ-QA-9 – Autorização}
+A aplicação deve garantir que apenas utilizadores autorizados possam aceder e utilizar áreas específicas. Por exemplo, um produto não pode ter acesso à criação de produtos ou cabazes. É então necessário definir acessos para diferentes papéis/roles.  
+\subsection{REQ-QA-10 – Protocolos de Comunicação Seguro }
+A aplicação deve utilizar protocolos de comunicação seguros como HTTPS para proteger os dados dos pedidos. 
+\subsection{REQ-QA-11 – Segurança na interface de utilizador}
+A aplicação web deve possuir interfaces que tenham em mente aspetos de segurança, garantindo que possam ser enviados avisos, alertas, instruções simples. Além disso deve ser implementado um sistema de dupla confirmações em processos de elevada importância, como por exemplo realizar uma encomenda
+\subsection{REQ-QA-12 – Autenticação}
+A aplicacação deve disponibilizar de um sistema de Autenticação de dois fatores, através do envio de um email com um código. 
+
+
+\section{Manutenibilidade }
+Manutenibilidade refere-se ao grau de facilidade com que a aplicação pode ser modificada, seja para corrigir erros como para adicionar funcionalidades. 
+\subsection{REQ-QA-13 – Modularidade }
+O Software deve ser ter um design com estrutura modular de forma a possibilitar updates ou modificacoes de forma simples, assim como melhoras ou reparacoes a compomentes individuais, sem afetar o sistema como um todo. 
+\subsection{REQ-QA-14 – Presença de testes }
+O software deve incluir testes unitários e de integração (ou outros) para testar funcionalidades e requisitos do mesmo. 
+
+
+\chapter{Requisitos de Internacionalização e Localização }
+A aplicação terá uso exclusivo em Portugal, pelo que não será necessário incluir diferentes formatos de datas ou fusos horários. A aplicação será apenas no idioma português, visto que é o idioma oficial de Portugal. A moeda utilizada será o euro (€), uma vez que é a moeda corrente em Portugal. A unidade de medida para peso será o grama (g), por ser a mais comum em Portugal. 
+
+
+\chapter{Outro requisitos }
+Como as AMAP são uma associação que já existe e está em atividade, poderá ser necessário migrar dados de pagamentos ou encomendas do semestre que está a decorrer de forma a que processo de adesão por parte dos utilizadores seja suave e com o mínimo número de problemas possíveis. 
+
+
+\chapter{Processo de elicitação }
+O processo de elicitação envolve a recolhe de requisitos e funcionalidades desejadas pelos stakeholders. Foi através desta fase que a nossa equipa conseguiu extrair os cenários mais importantes do funcionamento de uma AMAP, assim como os requisitos necessários para o funcionamento da mesma. Nesta fase vamos analisar os dados que conseguimos extrair ao falar com cada stakeholders.
+\section{Stakeholders}
+No processo de elicitação foram identificados e entrevistados diferentes stakeholders que nos deram visões diferentes do objetivo da aplicação.
+\subsection{CEO da FAIR}
+O CEO da Fair manteve-se focado em demonstrar a sua motivação pelo projeto, explicando o funcionamento de uma AMAP de forma a nos introduzir pontos importantes para as elicitações com os próximos stakeholders. 
+
+\subsection{Produtor}
+Este stakeholder demonstrou-se maioritariamente interessado em técnicas que lhe facilitem o processo de criação de produtos/cabezes, métodos que gerem um relatório das subscrições para determinado semestre, de forma a organizar melhor a produção. Demonstrou também interesse num sistema de avisos caso existam quebras de produção ou possíveis necessidades de cancelamentos de entrega. Demonstrou também interesse numa melhora no sistema de pagamento, porque é muitas vezes necessária uma gestão trabalhosa nesse aspeto. 
+
+\subsection{Coprodutor}
+Este stakeholder demonstrou-se maioritariamente interessado numa melhoria da gestão de pagamentos, visto que atualmente o processo é complexo devido a, por cada semestre, ele ter que efetuar um pagamento por cada produtor. Demonstrou interesse quando a solução de efetuar apenas um pagamento, que depois seria distribuído por cada produtor lhe foi apressentado. Também demonstrou interesse no sistema de avisos quando existe algum problema inesperado nas produções/entregas.
+
+\subsection{Tech Leader da FAIR}
+Este stakeholder ajudou-nos a verificar e certificar que os nossos requisitos iam de encontro ao desejado. Analisou fluxogramas e os nossos requisitos e deu-nos feedback sobre os mesmos.
+
+\section{Técnicas aplicadas}
+De forma a recolher o máximo de requisitos neste período de tempo, dentro do tempo disponível, iniciamos o processo de elicitação pela análise de documentos. Além disso, tivemos a oportunidade de interagir com stakeholders durante o período de aulas, o que nos permitiu realizar uma simulação de focus group. Ao longo das semanas, utilizamos outros métodos, principalmente entrevistas e workshops com diferentes stakeholders, não apenas para extrair novos requisitos, mas também para validar os requisitos já levantados. Após as entrevistas, dedicávamos algum tempo, em grupo, para realizar uma sessão de brainstorming com o objetivo de discutir e esclarecer os pontos abordados durante as entrevistas. 
+
+
+\section{Esforço}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|p{8cm}|c|c|}
+\hline
+\textbf{Número} & \textbf{Atividade} & \textbf{Duração} \\ \hline
+1 & Análise de documentação relativa ao funcionamento das AMAPs & 1h \\ \hline
+2  & Preparação para entrevista com o CEO da FAIR & 1h  \\ \hline
+3  & Entrevista inicial com o CEO da FAIR & 20min  \\ \hline
+4  & Preparação para a primeira entrevista, com um Produtor (Miguel) e uma Coprodutora (Filipa) & 1h  \\ \hline
+5  & Primeira entrevista & 15min \\ \hline
+6  & Sessão de Brainstorm em torno do extraído na primeira reunião & 1h \\ \hline
+7  & Preparação para a primeira sessão Focus Group com presença da Sara, produtora, coprodutora e uma das fundadoras da AMAP Porto (Aula Teórica) & 1h \\ \hline
+8  & Primeira sessão de Focus Group & 2h  \\ \hline
+9  & Sessão de Brainstorm em torno do extraído na primeira sessão de Focus Group & 1h  \\ \hline
+10  & Preparação para o primeiro Workshop com um Produtor e um Coprodutor & 1h  \\ \hline
+11 & Primeiro Workshop & 20min  \\ \hline
+12 & Sessão de Brainstorm em torno do extraído no primeiro workshop & 1h  \\ \hline
+13 & Preparação para a segunda sessão Focus Group com presença de Daniel, produtor da AMAP (Aula Teórica) & 1h  \\ \hline
+14 & Segunda sessão de Focus Group & 2h \\ \hline
+15 & Sessão de Brainstorm em torno do extraído na segunda sessão de Focus Group & 1h \\ \hline
+16 & Preparação para a segunda entrevista, com o Tech Leader da FAIR & 1h \\ \hline
+17 & Segunda entrevista & 15min \\ \hline
+18 & Sessão de Brainstorm em torno do extraído na segunda entrevista & 1h \\ \hline
+19 & Preparação para a terceira entrevista com Produtor e Coprodutor & 1h \\ \hline
+20 & Terceira Entrevista & 15 min \\ \hline
+21 & Sessão de Brainstorm em torno do extraído na terceira entrevista & 1h \\ \hline
+\end{tabular}
+\caption{Resumo das atividades realizadas durante o período de coleta de requisitos}
+\end{table}
+
+\section{Restrições e limitações}
+Apesar de termos conseguido utilizar vários métodos de elicitação, sentimos que a quantidade de oportunidades que tivemos para realizar reuniões presencialmente foram limitadas, assim como o tempo disponível para cada foi também bastante curto. 
+
+\section{Diagramas de processos de negócio}
+Durante o processo de elicitação, a elaboração de diagramas de processos de negócio foi essencial para conseguir aferir com os stakeholders se o levantamento de requisitos estava a ser efetuado com sucesso. Este capitulo serve para demonstrar alguns dos diagramas desenvolvidos.
+
+\subsection{Subscrição}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/Subscricao_Lifecycle.png}
+        \caption{Processo de subscrição}
+        \label{fig:Processo de subscrição}
+\end{figure}
+
+\subsection{Cancelamento de Subscrição}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/Cancelamento_Subscricao_Lifecycle.png}
+        \caption{Processo de cancelamento de subscrição}
+        \label{fig:Processo de cancelamento de subscrição}
+\end{figure}
+
+\subsection{Criação de Oferta}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/Criação_Oferta_Lifecycle.png}
+        \caption{Processo de criação de oferta}
+        \label{fig:Processo de criação de oferta}
+\end{figure}
+
+\subsection{Notificação de Entrega}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/Notificacao_Entrega_Lifecycle.png}
+        \caption{Processo de notificação de entrega}
+        \label{fig:Processo de notificação de entrega}
+\end{figure}
+
+\subsection{Incumprimento de Entrega}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/Incumprimento_Entrega_Lifecycle.png}
+        \caption{Processo de incumprimento de entrega}
+        \label{fig:Processo de incumprimento de entrega}
+\end{figure}
+
+\subsection{Registo de Produtor}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{SRS Latex/Imagens/Registo_Produtor_Lifecycle.png}
+        \caption{Processo de registo de produtor}
+        \label{fig:Processo de registo de produtor}
+\end{figure}
+
+\chapter{ Backlog do produto }
+Abaixo, será apresentado um resumo de todas as funcionalidades da aplicação. 
+
+\begin{table}[h!]
+\begin{center}
+    
+\end{center}
+    \begin{tabular}{|c|p{8cm}|p{2cm}|p{2cm}|}
+        \hline
+        \textbf{Requisito} & \textbf{Descrição} & \textbf{Prioridade} & \textbf{Estimativa (Horas)} \\
+        \hline
+        REQ-1 & Preencher informação de registo. & Alta & 5 \\ \hline
+        REQ-2 & Preencher formulário de adesão. & Média & 4 \\
+        \hline
+        REQ-3 & Upload de certificados para produtores. & Média & 6 \\
+        \hline
+        REQ-4 & Informação de registo para co-produtor. & Alta & 4 \\
+        \hline
+        REQ-5 & Confirmar período de contrato. & Média & 3 \\
+        \hline
+        REQ-6 & Repetir oferta ou adicionar produtos. & Alta & 7 \\
+        \hline
+        REQ-7 & Guardar rascunho ou publicar oferta. & Alta & 5 \\
+        \hline
+        REQ-8 & Agrupar produtos por tipo para visualização. & Baixa & 6 \\
+        \hline
+        REQ-9 & Adicionar ou remover produtos por período. & Alta & 8 \\
+        \hline
+        REQ-10 & Notificar co-produtores sobre novos produtos. & Média & 4 \\
+        \hline
+        REQ-11 & Definir limites de quantidade para produtos. & Média & 5 \\
+        \hline
+        REQ-12 & Inserir e retirar produtos no catálogo. & Alta & 6 \\
+        \hline
+        REQ-13 & Alterar detalhes dos produtos. & Alta & 8 \\
+        \hline
+        REQ-14 & Agrupar produtos por tipo para visualização. & Baixa & 3 \\
+        \hline
+        REQ-15 & Encomendas quinzenais ou trimestrais. & Alta & 6 \\
+        \hline
+        REQ-16 & Sugerir ofertas no formulário de subscrição. & Média & 4 \\
+        \hline
+        REQ-17 & Excluir produtos dos cabazes. & Média & 5 \\
+        \hline
+        REQ-18 & Selecionar múltiplos produtos e quantidades. & Alta & 7 \\
+        \hline
+        REQ-19 & Visualizar portfólio de cada produtor. & Média & 5 \\
+        \hline
+        REQ-20 & Guardar encomendas como rascunho. & Média & 4 \\
+        \hline
+        REQ-21 & Relatórios detalhados de encomendas. & Alta & 8 \\
+        \hline
+        REQ-22 & Selecionar subscrição anterior. & Média & 5 \\
+        \hline
+        REQ-23 & Notificações automáticas de entregas. & Alta & 6 \\
+        \hline
+        REQ-24 & Notificar alterações nas entregas. & Média & 4 \\
+        \hline
+        \hline
+    \end{tabular}
+    \caption{Tabela de Requisitos Funcionais da Aplicação AMAP}
+\end{table}
+
+\begin{table}[h!]
+    \begin{tabular}{|c|p{8cm}|p{2cm}|p{2cm}|}
+        \hline
+        \textbf{Requisito} & \textbf{Descrição} & \textbf{Prioridade} & \textbf{Estimativa (Horas)} \\
+        \hline
+        REQ-25 & Consolidar pagamentos para a AMAP. & Alta & 7 \\
+        \hline
+        REQ-26 & Oferecer várias opções de pagamento. & Média & 5 \\
+        \hline
+        REQ-27 & Emitir faturas para co-produtores. & Alta & 6 \\
+        \hline
+        REQ-28 & Histórico de pagamentos e faturas. & Média & 4 \\
+        \hline
+        REQ-29 & Cancelar entrega com aviso. & Alta & 6 \\
+        \hline
+        REQ-30 & Reembolsar co-produtores. & Alta & 6 \\
+        \hline
+        REQ-31 & Ajustar futuras entregas para reembolso. & Média & 4 \\
+        \hline
+        REQ-32 & Cancelar subscrição com formulário. & Média & 5 \\
+        \hline
+        REQ-33 & Relatório de produção por entrega e co-produtor. & Alta & 8 \\
+        \hline
+        REQ-34 & Definir datas de oferta, subscrição e entrega. & Alta & 5 \\
+        \hline
+        REQ-35 & Alterar ou remover subscrição no período. & Alta & 5 \\
+        \hline
+        REQ-36 & Visualizar detalhes de subscrição. & Média & 4 \\
+        \hline
+        REQ-37 & Visualizar subscrições às suas ofertas. & Alta & 6 \\
+        \hline
+        REQ-38 & Visualizar informações detalhadas da subscrição. & Média & 5 \\
+        \hline
+        REQ-39 & Visualizar lista de entregas. & Alta & 4 \\
+        \hline
+        REQ-40 & Visualizar detalhes de uma entrega. & Média & 4 \\
+        \hline
+        REQ-41 & Visualizar entregas da AMAP. & Alta & 4 \\
+        \hline
+        REQ-42 & Visualizar subscrições da AMAP. & Média & 4 \\
+        \hline
+        REQ-43 & Visualizar ofertas da AMAP. & Média & 4 \\
+        \hline
+        REQ-44 & Notificações automáticas para produtores. & Alta & 6 \\
+        \hline
+        REQ-45 & Notificar alterações nas entregas aos produtores. & Média & 4 \\
+        \hline
+        REQ-46 & Notificações automáticas de cancelamento de subscrição. & Alta & 5 \\
+        \end{tabular}
+    \caption{Tabela de Requisitos Funcionais da Aplicação AMAP}
+\end{table}
+
+\end{document}
+
+
+

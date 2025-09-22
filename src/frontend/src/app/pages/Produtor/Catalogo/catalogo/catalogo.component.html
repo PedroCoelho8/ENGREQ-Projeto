@@ -1,0 +1,244 @@
+<div class="table-container">
+	<!-- Produtos Table -->
+	<p-table [value]="products" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+		<ng-template pTemplate="caption">
+		  <div class="caption">
+			Produtos do Catálogo
+			<div>
+			  <p-button icon="pi pi-plus" label="Adicionar Produto" (onClick)="navigateTo('adicionar-produto')"></p-button>
+			  <p-button icon="pi pi-refresh" label="Atualizar Produtos" (onClick)="refreshProducts()"></p-button>			  
+			</div>
+		  </div>
+		</ng-template>
+		<ng-template pTemplate="header">
+		  <tr>
+			<th>Nome</th>
+			<th>Descrição</th>
+			<th>Preço (em €)</th>
+			<th>Unidade de Medida</th>
+			<!-- <th>Fotografia</th> -->
+			<th>Ações</th>
+		  </tr>
+		</ng-template>
+		<ng-template pTemplate="body" let-product>
+		  <tr>
+			<td>{{ product.nome }}</td>
+			<td>{{ product.descricao }}</td>
+			<td>{{ product.preco}}</td>
+			<td>{{ product.unidadeMedida }}</td>
+			<!-- <td></td> -->
+			<!-- <td>
+			  <img *ngIf="product.fotografia" [src]="'data:image/jpeg;base64,' + product.fotografia" class="product-image" />
+			  <span *ngIf="!product.fotografia">Sem imagem</span>
+			</td> -->
+			<!-- <td><p-button icon="pi pi-pencil" class="p-button-warning" (onClick)="showEditProductDialog(product)"></p-button></td> -->
+			<td><p-button icon="pi pi-trash" (onClick)="deleteProduct(product)"></p-button></td>
+		  </tr>
+		</ng-template>
+		<ng-template pTemplate="emptymessage">
+		  <tr>
+			<td colspan="6" class="empty-message">Catálogo vazio: Nenhum produto encontrado</td>
+		  </tr>
+		</ng-template>
+	  </p-table>
+	  
+  </div>
+  
+  <div class="table-container">
+	<!-- Cabazes Table -->
+	<p-table [value]="cabazes" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+		<ng-template pTemplate="caption">
+		  <div class="caption">
+			Cabazes do Catálogo
+			<div>
+			  <p-button icon="pi pi-plus" label="Criar Cabaz" (onClick)="navigateTo('adicionar-cabaz')"></p-button>
+			  <p-button icon="pi pi-refresh" label="Atualizar Cabazes" (onClick)="refreshCabazes()"></p-button>
+			</div>
+		  </div>
+		</ng-template>
+		<ng-template pTemplate="header">
+		  <tr>
+			<th>Nome</th>
+			<th>Descrição</th>
+			<th>Preço Total (em €)</th>
+			<th>Produtos</th>
+			<th>Ações</th>
+		  </tr>
+		</ng-template>
+		<ng-template pTemplate="body" let-cabaz>
+		  <tr>
+			<td>{{ cabaz.nome }}</td>
+			<td>{{ cabaz.descricao }}</td>
+			<td>{{ cabaz.preco}}</td>
+			<td>
+			  <!-- <ul>
+				<li *ngFor="let produto of cabaz.produtos">
+				  {{ produto.nome }} ({{ produto.preco | currency }})
+				</li>
+			  </ul> -->
+			  <p-button label="Ver produtos" (onClick)="openCabazProdutosDialog(cabaz)"></p-button>
+			</td>
+			<td>
+				<!-- <p-button icon="pi pi-plus" class="p-button-success" (onClick)="showAddProductsToCabazDialog(cabaz)"></p-button> -->
+				<p-button icon="pi pi-trash" (onClick)="deleteCabaz(cabaz)"></p-button>
+			</td>
+		  </tr>
+		</ng-template>
+		<ng-template pTemplate="emptymessage">
+		  <tr>
+			<td colspan="5" class="empty-message">Nenhum cabaz encontrado no catálogo</td>
+		  </tr>
+		</ng-template>
+	  </p-table>
+	  
+  </div>
+  
+  <!-- Dialog para Adicionar Produto -->
+  <p-dialog
+  header="Adicionar Produto"
+  [(visible)]="createProductDialogVisible"
+  [modal]="true"
+  (onHide)="onCreateProductDialogClose()">
+		<form [formGroup]="productForm">
+			<div class="form-field">
+				<label for="productName">Nome</label>
+				<input id="productName" type="text" formControlName="nome" />
+			</div>
+			<div class="form-field">
+				<label for="productDescription">Descrição</label>
+				<textarea id="productDescription" formControlName="descricao"></textarea>
+			</div>
+			<div class="form-field">
+				<label for="productPrice">Preço</label>
+				<input id="productPrice" type="number" formControlName="preco" />
+			</div>
+			<div class="form-field">
+				<label for="productUnit">Unidade de Medida</label>
+				<input id="productUnit" type="text" formControlName="unidadeMedida" />
+			</div>
+			<div class="form-field">
+				<label for="productImage">Fotografia</label>
+				<input id="productImage" type="file" (change)="onFileSelected($event)" />
+			</div> 
+			<div class="dialog-button">
+				<button type="button" (click)="adicionarProduto()" [disabled]="!productForm.valid">
+				Adicionar Produto
+				</button>
+			</div>
+		</form>
+	</p-dialog>
+  
+  <!-- Dialog para Criar Cabaz -->
+  <p-dialog
+  header="Criar Cabaz"
+  [(visible)]="createCabazDialogVisible"
+  [modal]="true"
+  (onHide)="onCreateCabazDialogClose()">
+  <form [formGroup]="cabazForm">
+	<div class="form-field">
+	  <label for="cabazName">Nome</label>
+	  <input id="cabazName" type="text" formControlName="nome" />
+	</div>
+	<div class="form-field">
+	  <label for="cabazDescription">Descrição</label>
+	  <textarea id="cabazDescription" formControlName="descricao"></textarea>
+	</div>
+	<div class="form-field">
+	  <label for="cabazPrice">Preço</label>
+	  <input id="cabazPrice" type="number" formControlName="preco" />
+	</div>
+	<div class="form-field">
+		<label for="productImage">Fotografia</label>
+		<input id="productImage" type="file" (change)="onFileSelected($event)" />
+	  </div>
+	<div class="form-field">
+	  <label>Produtos</label>
+	  <p-multiselect [options]="products" formControlName="produtos" optionLabel="nome"></p-multiselect>
+	</div>
+	<div class="dialog-button">
+	  <button type="button" (click)="adicionarCabaz()" [disabled]="!cabazForm.valid">
+		Adicionar Cabaz
+	  </button>
+	</div>
+  </form>
+</p-dialog>
+
+<p-dialog
+  header="Adicionar Produtos ao Cabaz"
+  [(visible)]="addProductsToCabazDialogVisible"
+  [modal]="true"
+  (onHide)="onAddProductsToCabazDialogClose()"
+  [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  <form [formGroup]="addProductsToCabazForm">
+    <div class="form-field">
+      <label>Produtos</label>
+      <p-multiselect
+        [options]="products"
+        formControlName="produtos"
+        optionLabel="nome">
+      </p-multiselect>
+    </div>
+  </form>
+  <div class="dialog-button">
+    <p-button label="Adicionar" [disabled]="!addProductsToCabazForm.valid" (onClick)="addProductsToCabaz()" />
+  </div>
+</p-dialog>
+
+<p-dialog
+  header="Editar Produto"
+  [(visible)]="editProductDialogVisible"
+  [modal]="true"
+  (onHide)="onEditProductDialogClose()"
+  [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  <form [formGroup]="editProductForm">
+    <div class="form-field">
+      <label for="productName">Nome</label>
+      <input id="productName" type="text" formControlName="nome" />
+    </div>
+    <div class="form-field">
+      <label for="productDescription">Descrição</label>
+      <textarea id="productDescription" formControlName="descricao"></textarea>
+    </div>
+    <div class="form-field">
+      <label for="productPrice">Preço</label>
+      <input id="productPrice" type="number" formControlName="preco" />
+    </div>
+    <div class="form-field">
+      <label for="productUnit">Unidade de Medida</label>
+      <input id="productUnit" type="text" formControlName="unidadeMedida" />
+    </div>
+    <div class="form-field">
+      <label for="productImage">Fotografia</label>
+      <input id="productImage" type="file" (change)="onEditFileSelected($event)" />
+      <img *ngIf="editPreviewImage" [src]="editPreviewImage" alt="Pré-visualização da Imagem" class="product-image-preview" />
+    </div>
+  </form>
+  <div class="dialog-button">
+    <p-button label="Guardar" [disabled]="!editProductForm.valid" (onClick)="updateProduct()" />
+  </div>
+</p-dialog>
+
+<p-dialog
+    header="Produtos"
+    [modal]="true"
+    [(visible)]="cabazProdutosDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="cabazProdutos" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome</th>
+                <th>Preço (em €)</th>
+                <th>Unidade Medida</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-produto>
+            <tr>
+                <td>{{produto.nome}}</td>
+                <td>{{produto.preco}}</td>
+                <td>{{produto.unidadeMedida}}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

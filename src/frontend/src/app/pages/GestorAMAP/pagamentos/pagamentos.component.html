@@ -1,0 +1,89 @@
+<div class="table-container">
+  <p-selectButton [options]="options" [(ngModel)]="value" optionLabel="label" optionValue="value" (ngModelChange)="onValueChange($event)"/>
+  <p-table *ngIf="coprodutoresTableVisible" [value]="coprodutores" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+    <ng-template pTemplate="caption">
+      <div class="caption">
+        Pagamentos
+        <div>
+          <p-button label="Calcular valores de conta-correntes" (onClick)="atualizarContasCorrentes()" />
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome Coprodutor</th>
+        <th>Id Coprodutor</th>
+        <th>Total em dívida (em €)</th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-coprodutor>
+      <tr>
+        <td>{{ coprodutor.nome }}</td>
+        <td>{{ coprodutor.id }}</td>
+        <td>{{ calculateTotalEmDivida(coprodutor).toFixed(2) }}</td>
+        <td><p-button label="Visualizar Detalhes" (onClick)="openPagamentosDialog(coprodutor)"></p-button></td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog
+    header="Pagamentos"
+    [modal]="true"
+    [(visible)]="pagamentosDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="pagamentos" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Data Pagamento</th>
+                <th>Nome Remetente</th>
+                <th>IBAN Remetente</th>
+                <th>Nome Destinatario</th>
+                <th>IBAN Destinatario</th>
+                <th>Quantia</th>
+                <th>Estado Pagamento</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-pagamento>
+            <tr>
+                <td>{{ pagamento.dataPagamento }}</td>
+                <td>{{ getNomePorIdCoprodutor(pagamento.remetenteId) }}</td> <!-- Buscar nome do remetente -->
+                <td>{{ pagamento.remetenteIban }}</td>
+                <td>{{ getNomePorIdProdutor(pagamento.destinatarioId) }}</td> <!-- Buscar nome do destinatário -->
+                <td>{{ pagamento.destinatarioIban }}</td>
+                <td>{{ pagamento.quantia }}</td>
+                <td>{{ +pagamento.estadoPagamento | estadoPagamentoName }}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>
+
+<div class="table-container">
+    <p-table *ngIf="produtoresTableVisible" [value]="produtores" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="caption">
+            <div class="caption">
+                Pagamentos
+                <div>
+                    <p-button label="Calcular valores de conta-correntes" (onClick)="atualizarContasCorrentes()" />
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome Produtor</th>
+                <th>Id Produtor</th>
+                <th>Total a receber (em €)</th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-produtor>
+            <tr>
+                <td>{{ produtor.nome }}</td>
+                <td>{{ produtor.id }}</td>
+                <td>{{ calculateTotalAReceber(produtor).toFixed(2) }}</td>
+                <td><p-button label="Visualizar Detalhes" (onClick)="openPagamentosDialog(produtor)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

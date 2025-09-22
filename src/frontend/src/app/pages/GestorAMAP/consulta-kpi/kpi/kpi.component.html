@@ -1,0 +1,8 @@
+<div class="table-container">
+    <p-selectButton [options]="options" [(ngModel)]="value" optionLabel="label" optionValue="value" (ngModelChange)="onValueChange($event)"/>
+</div>
+
+<valor-entregue-por-entrega *ngIf="showValorEntreguePorEntrega"></valor-entregue-por-entrega>
+<valor-entregue-por-periodo *ngIf="showValorEntreguePorPeriodo"></valor-entregue-por-periodo>
+<valor-medio-subscrito-por-entrega *ngIf="showValorMedioSubscritoPorEntrega"></valor-medio-subscrito-por-entrega>
+<valor-medio-subscrito-por-periodo *ngIf="showValorMedioSubscritoPorPeriodo"></valor-medio-subscrito-por-periodo>

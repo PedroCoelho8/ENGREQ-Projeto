@@ -1,0 +1,35 @@
+<p-toolbar>
+    <div class="p-toolbar-group-left">
+        <p-button (onClick)="sidebarVisible = true" icon="pi pi-align-justify" />
+    </div>
+    <div class="p-toolbar-group-left">
+      <span class="app-name">AMAP</span>
+    </div>
+    <div class="p-toolbar-group-right">
+      <p-button
+        icon="pi pi-bell"
+        styleClass="p-button-rounded p-button-text p-button-success"
+        (onClick)="navigateTo('notificacoes')"
+      ></p-button>
+      <p-button class="profile-button" styleClass="p-button-rounded p-button-text p-button-success" icon="pi pi-user" (onClick)="navigateTo('profile')"></p-button>  
+      <p-button styleClass="p-button-rounded p-button-success" label="Terminar Sessão" icon="pi pi-sign-out" (onClick)="terminarSessao()"></p-button>
+    </div>
+</p-toolbar>
+
+<p-sidebar [(visible)]="sidebarVisible">
+    <p-button styleClass="p-button-secondary" label="Periodos de subscrição" (onClick)="navigateTo('periodos')" *ngIf="evaluateRole('Gestor')"></p-button>
+    <div class="layout-button"></div>
+    <p-button styleClass="p-button-secondary" label="Ofertas" (onClick)="navigateTo('ofertas')" *ngIf="evaluateRole('CoProdutor,Produtor')"></p-button>
+    <div class="layout-button"></div>
+    <p-button styleClass="p-button-secondary" label="Criar Oferta" (onClick)="navigateTo('criar-oferta')" *ngIf="evaluateRole('Produtor')"></p-button>
+    <div class="layout-button"></div>
+    <p-button styleClass="p-button-secondary" label="Subscrições" (onClick)="navigateTo('subscricoes')" *ngIf="evaluateRole('CoProdutor')"></p-button>
+    <div class="layout-button"></div>
+    <p-button styleClass="p-button-secondary" label="Pagamentos" (onClick)="navigateTo('pagamentos')" *ngIf="evaluateRole('Gestor')"></p-button>
+    <div class="layout-button"></div>
+    <p-button styleClass="p-button-secondary" label="Entregas" (onClick)="navigateTo('entregas')" *ngIf="evaluateRole('Produtor')"></p-button>
+    <div class="layout-button"></div>
+    <p-button styleClass="p-button-secondary" label="Catalogos" (onClick)="navigateTo('catalogo')" *ngIf="evaluateRole('Produtor')"></p-button>
+    <div class="layout-button"></div>
+    <p-button styleClass="p-button-secondary" label="Consulta de KPIs" (onClick)="navigateTo('kpi')" *ngIf="evaluateRole('Gestor')"></p-button>
+</p-sidebar>

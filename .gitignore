@@ -1,0 +1,6 @@
+*.vpp.*
+.idea
+**/obj/
+**/bin/
+.DS_Store
+.zip

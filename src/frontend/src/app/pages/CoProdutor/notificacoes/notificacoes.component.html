@@ -1,0 +1,66 @@
+<div class="table-container">
+    <p-selectButton [options]="options" [(ngModel)]="value" optionLabel="label" optionValue="value" (ngModelChange)="onValueChange($event)"></p-selectButton>
+
+    <p-table *ngIf="value === 'alteracao'" [value]="notificacoesAlteracao" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Título</th>
+                <th>Mensagem</th>
+                <th>Data de Criação</th>
+                <th>Ações</th> <!-- Coluna para o botão -->
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-notificacao>
+            <tr>
+                <td>{{ notificacao.title }}</td>
+                <td>{{ notificacao.message }}</td>
+                <td>{{ notificacao.createdAt | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                    <p-button label="Detalhes" (onClick)="openNotificationDetails(notificacao)"></p-button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-table *ngIf="value === 'subscricao'" [value]="notificacoesSubscricao" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Título</th>
+                <th>Mensagem</th>
+                <th>Data de Criação</th>
+                <th>Ações</th> <!-- Coluna para o botão -->
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-notificacao>
+            <tr>
+                <td>{{ notificacao.title }}</td>
+                <td>{{ notificacao.message }}</td>
+                <td>{{ notificacao.createdAt | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                    <p-button label="Detalhes" (onClick)="openNotificationDetails(notificacao)"></p-button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<!-- Dialog para exibir os detalhes da notificação -->
+<p-dialog header="Detalhes da Notificação" [(visible)]="notificationDialogVisible" [style]="{ width: '50%' }">
+  <div *ngIf="selectedNotification">
+    <h3>{{ selectedNotification.title }}</h3>
+
+    <div *ngIf="selectedNotification.title === 'Novo Período de Subscrição'">
+      <!-- Exibe a mensagem reformatada com HTML -->
+      <div [innerHTML]="parsedNotificationMessage"></div>
+    </div>
+
+    <div *ngIf="selectedNotification.title === 'Alteração de Entrega'">
+      <div [innerHTML]="parsedNotificationMessage"></div>
+    </div>
+
+    <p><strong>Data de Criação:</strong> {{ selectedNotification.createdAt | date: 'dd/MM/yyyy' }}</p>
+    <p>Cumprimentos,<br/>AMAP</p>
+  </div>
+</p-dialog>
+
+

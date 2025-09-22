@@ -1,0 +1,27 @@
+.app-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .p-toolbar {
+    background-color: #007ad9; /* Change to your preferred color */
+    color: white;
+  }
+
+  .p-toolbar-group-left,
+  .p-toolbar-group-right {
+    display: flex;
+    align-items: center;
+  }
+
+  .profile-button {
+    margin-right: 0.5rem; // Optional: Add some space around the button if needed
+  }
+
+  .layout-button {
+    margin-top: 1rem; /* Vertical spacing between buttons */
+  }
+
+.p-button.pi-bell {
+  color: #4CAF50; /* Cor verde */
+}

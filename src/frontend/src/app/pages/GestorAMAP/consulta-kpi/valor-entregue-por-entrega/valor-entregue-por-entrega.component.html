@@ -1,0 +1,48 @@
+<div class="table-container">
+    <p-table [value]="produtores" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="caption">
+            <div class="caption">Produtores</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome</th>
+                <!-- <th>Valor Total Entregue (em €)</th> -->
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-produtor>
+            <tr>
+                <td>{{ produtor.produtor.nome }}</td>
+                <!-- <td>{{ produtor.valorTotalEntregue }}</td> -->
+                <td><p-button label="Visualizar Valor por Entrega" (onClick)="valorPorEntregaDialog(produtor)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog
+    header="Valor por Entrega"
+    [modal]="true"
+    [(visible)]="valorPorEntregaDialogVisible"
+    [style]="{ width: '100rem'}">
+    <p-table [value]="entregas" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Data de Entrega</th>
+                <th>Nome do Coprodutor</th>
+                <th>Estado Entrega</th>
+                <th>Valor da Entrega (em €)</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-entrega>
+            <tr [ngStyle]="{ 'background-color': entrega.entrega.estadoEntrega === 1 ? 'green' : 'inherit', 'color': entrega.entrega.estadoEntrega === 1 ? 'white' : 'inherit' }">
+                <td>{{ entrega.entrega.dataEntrega }}</td>
+                <td>{{ entrega.coprodutor.nome }}</td>
+                <td>{{ +entrega.entrega.estadoEntrega | estadoEntregaName}}</td>
+                <td>
+                    {{ calculateValorEntreguePorEntrega(entrega.entrega) }}
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

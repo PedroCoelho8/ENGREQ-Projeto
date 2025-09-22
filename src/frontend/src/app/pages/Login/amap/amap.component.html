@@ -1,0 +1,26 @@
+<div class="table-container">
+    <p-card header="Selecione uma Amap" styleClass="amap-card">
+        <p-table [value]="amaps" [tableStyle]="{'min-width': '60rem', 'max-width': '100rem'}"
+        selectionMode="single" [(selection)]="selectedAmap">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Nome</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-amap>
+                <tr [pSelectableRow]="amap">
+                    <td>{{ amap.nome }}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="1" class="footer-row">
+                        <div class="footer-row-container">
+                            <p-button label="Selecionar Amap" (onClick)="selecionarAmap()"/>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>

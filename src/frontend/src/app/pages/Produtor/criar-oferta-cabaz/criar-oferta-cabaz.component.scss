@@ -1,0 +1,58 @@
+.table-container {
+    position: relative;  /* Keep this to position the button */
+    max-width: 80%;      /* Limit the width of the table container (can adjust as needed) */
+    margin: 30px auto 0; /* Center the container horizontally and add space above (30px in this case) */
+}
+
+.footer-row {
+    display: flex;
+    text-align: center;
+    white-space: nowrap; /* Prevents wrapping */
+}
+
+.formas-pagamento-wrapper {
+    display: flex;              // Use Flexbox to arrange the sections side by side
+    justify-content: center;    // Center the sections horizontally
+    gap: 20px;                  // Adds some gap between the two sections
+    flex-wrap: wrap;            // Ensures sections wrap to the next row on smaller screens
+    width: 100%;                // Ensures the parent takes the full width of its container
+    max-width: 1200px;          // Optional: Limits the width to prevent it from becoming too wide
+    margin: 0 auto;             // Centers the parent wrapper itself on the page
+}
+
+.formas-pagamento-container {
+    flex: 1;                    // Ensures each container takes equal width
+    margin-top: 20px;           // Adds space on top for the title
+}
+
+.title-text {
+    font-size: 16px;            // Adjust the font size as needed
+    font-weight: bold;          // Makes the text bold
+    margin-bottom: 15px;        // Adds space below the title to separate it from the checkboxes
+}
+
+.forma-pagamento-item {
+    display: inline-flex;       // Makes each item display inline
+    align-items: center;        // Vertically aligns checkbox with label
+    margin-right: 15px;         // Adds space between the items
+    margin-top: 10px;           // Adds space on top of each checkbox
+}
+
+.forma-pagamento-item label {
+    margin-left: 8px;           // Adds space between the checkbox and the label
+}
+
+/* Button container styles */
+.button-container {
+    display: flex;              // Use Flexbox to center the button horizontally
+    justify-content: center;    // Center the button
+    width: 100%;                // Ensure it takes full width of the parent
+    margin-top: 80px;           // Increase space above the button (adjust as needed)
+}
+
+/* Center the button and make it larger */
+.center-button {
+    display: inline-block;      // Ensures the button takes up only as much width as it needs
+    width: 250px;               // Make the button wider horizontally (adjust as needed)
+    min-width: 200px;           // Prevents the button from shrinking too much on smaller screens
+}

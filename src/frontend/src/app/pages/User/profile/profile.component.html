@@ -1,0 +1,20 @@
+<div class="profile-page" style="text-align: center; margin: 20px;">
+    <!-- User Information Section -->
+    <div class="user-info">
+      <p-panel header="Informação de utilizador">
+        <div>
+          <p><strong>Nome:</strong> {{ user.name }}</p>
+          <p><strong>Email:</strong> {{ user.email }}</p>
+          <p><strong>IBAN:</strong> {{ user.iban }}</p>
+          <p><strong>Número de Telefone:</strong> {{ user.phone }}</p>
+        </div>
+      </p-panel>
+    </div>
+  
+    <!-- Conta Corrente Section -->
+    <p-card header="Conta Corrente" class="card">
+      <div>
+        <p><strong>Saldo:</strong> {{ account.balance }}</p>
+      </div>
+    </p-card>
+  </div>

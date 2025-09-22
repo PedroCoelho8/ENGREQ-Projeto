@@ -1,0 +1,14 @@
+/* app.component.scss */
+.button-container {
+  display: flex;
+  justify-content: center;  /* Center the buttons horizontally */
+  margin-top: 100px;  /* Adds space above the buttons */
+  gap: 20px;  /* Adds space between the buttons */
+}
+  
+/* Optional: Customizing the default button style directly from PrimeNG */
+::ng-deep .large-button {
+    font-size: 1.3rem !important;  /* Increase font size */
+    padding: 20px 40px !important; /* Increase padding */
+    min-width: 150px !important;  /* Ensure buttons are wide enough */
+}

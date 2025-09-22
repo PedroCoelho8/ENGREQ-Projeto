@@ -1,0 +1,59 @@
+.table-container {
+    position: relative;  /* Keep this to position the button */
+    max-width: 80%;      /* Limit the width of the table container (can adjust as needed) */
+    margin: 30px auto 0; /* Center the container horizontally and add space above (30px in this case) */
+}
+
+.caption {
+    display: flex;                        /* Flexbox layout */
+    align-items: center;                  /* Align items vertically in the center */
+    justify-content: space-between;       /* Distribute items with space between */
+}
+
+.button-spacing {
+    margin-right: 10px;   /* Add space between buttons */
+}
+
+.datepicker-form {
+    display: flex;             /* Set form to flexbox */
+    align-items: center;       /* Align form elements vertically in the center */
+    gap: 1rem;                 /* Space between elements in the form */
+    margin-bottom: 1rem;       /* Add margin below the form */
+}
+
+.datepicker-label {
+    font-weight: bold;         /* Make the label text bold */
+    display: block;            /* Ensure the label takes up full width */
+    margin-bottom: 0.5rem;     /* Add margin below the label */
+}
+
+.dialog-button {
+    display: flex;             /* Use flexbox for the button container */
+    justify-content: flex-end; /* Align buttons to the end of the container */
+    gap: 2rem;                 /* Space between buttons (adjust as needed) */
+    margin-top: 1rem;
+}
+
+.footer-row {
+    display: flex;
+    text-align: center;
+  }
+  
+.footer-row-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-footer-section {
+    display: flex;
+    align-items: center;
+}
+
+.footer-calendar {
+    margin-right: 10px; /* Adjust space between calendar and button */
+}
+
+.right-footer-button {
+    margin-left: 1rem; /* Pushes the button to the far right */
+}
